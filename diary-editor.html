@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写日记 - 大黄的小窝</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 专用日记编辑器样式 */
+    .diary-editor-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FEFEFA 0%, #F5F5F7 50%, #E8F4FD 100%);
+      padding: var(--space-xl);
+      padding-right: 280px;
+      position: relative;
+    }
+
+    /* 悬浮工具栏 */
+    .diary-toolbar {
+      position: fixed;
+      right: 20px;
+      top: 100px;
+      width: 240px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-medium);
+      padding: var(--space-md);
+      z-index: 100;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+
+    .diary-toolbar-section {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .diary-toolbar-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .diary-toolbar-title {
+      font-size: var(--font-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* 时间线按钮 */
+    .time-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .time-btn {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-xs);
+      background: var(--bg-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .time-btn:hover {
+      background: var(--accent-blue);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* 灵感提问按钮 */
+    .inspire-btn {
+      display: block;
+      width: 100%;
+      padding: var(--space-sm);
+      border-radius: var(--radius-md);
+      font-size: var(--font-sm);
+      background: linear-gradient(135deg, #FF6B6B, #FF9500);
+      color: white;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      margin-bottom: var(--space-xs);
+      text-align: left;
+    }
+
+    .inspire-btn:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .inspire-btn:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 快速插入按钮 */
+    .quick-insert-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .quick-insert-btn {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-xs);
+      background: var(--accent-purple);
+      color: white;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .quick-insert-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .diary-editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .diary-editor-title {
+      font-size: var(--font-xl);
+      font-weight: 700;
+      background: linear-gradient(90deg, #FF6B6B, #FF9500, #FFCC00, #34C759, #007AFF, #AF52DE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .diary-editor-date {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .diary-editor-date input {
+      font-size: var(--font-lg);
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .diary-editor-date input::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      filter: grayscale(100%);
+    }
+
+    .diary-editor-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: calc(100vh - 200px);
+    }
+
+    /* 编辑器顶部信息栏 */
+    .diary-editor-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .diary-info-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .diary-info-label {
+      font-size: var(--font-sm);
+      color: var(--text-secondary);
+    }
+
+    .diary-mood-weather-btns {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .diary-mini-btn {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--radius-md);
+      font-size: var(--font-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--divider);
+      background: var(--bg-primary);
+    }
+
+    .diary-mini-btn:hover {
+      background: var(--bg-secondary);
+    }
+
+    .diary-mini-btn.selected {
+      border-color: var(--accent-blue);
+      background: rgba(0, 122, 255, 0.1);
+    }
+
+    .diary-editor-sidebar {
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-light);
+    }
+
+    .diary-editor-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      height: 100%;
+    }
+
+    .diary-mood-section,
+    .diary-weather-section {
+      margin-bottom: var(--space-lg);
+    }
+
+    .diary-section-label {
+      font-size: var(--font-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .mood-buttons,
+    .weather-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mood-btn,
+    .weather-btn {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-md);
+      font-size: var(--font-md);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .mood-btn.selected,
+    .weather-btn.selected {
+      border-color: var(--accent-blue);
+      background: var(--bg-secondary);
+    }
+
+    .mood-btn:hover,
+    .weather-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .diary-textarea {
+      flex: 1;
+      min-height: 400px;
+      padding: var(--space-lg);
+      font-size: var(--font-lg);
+      line-height: 2;
+      border: none;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-light);
+      resize: none;
+      background: var(--bg-primary);
+    }
+
+    .diary-textarea:focus {
+      outline: none;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .diary-textarea::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .diary-editor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-md) 0;
+    }
+
+    .diary-auto-save {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--text-secondary);
+      font-size: var(--font-sm);
+    }
+
+    .diary-auto-save.saving {
+      color: var(--accent-orange);
+    }
+
+    .diary-auto-save.saved {
+      color: var(--accent-green);
+    }
+
+    /* 字符统计进度条 */
+    .diary-char-count {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-light);
+    }
+
+    .diary-char-count-label {
+      font-size: var(--font-sm);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .diary-char-count-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-secondary);
+      border-radius: 4px;
+      overflow: hidden;
+      min-width: 100px;
+    }
+
+    .diary-char-count-progress {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .diary-char-count-progress.low {
+      background: linear-gradient(90deg, #FF6B6B, #FF9500);
+    }
+
+    .diary-char-count-progress.medium {
+      background: linear-gradient(90deg, #FFCC00, #34C759);
+    }
+
+    .diary-char-count-progress.high {
+      background: linear-gradient(90deg, #34C759, #007AFF);
+    }
+
+    .diary-char-count-progress.complete {
+      background: linear-gradient(90deg, #34C759, #007AFF);
+      animation: progress-glow 1s ease-in-out infinite;
+    }
+
+    @keyframes progress-glow {
+      0%, 100% { box-shadow: 0 0 5px var(--accent-green); }
+      50% { box-shadow: 0 0 15px var(--accent-green); }
+    }
+
+    .diary-char-count-number {
+      font-size: var(--font-sm);
+      font-weight: 600;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    .diary-char-count-number.low { color: #FF6B6B; }
+    .diary-char-count-number.medium { color: #FF9500; }
+    .diary-char-count-number.high { color: #34C759; }
+    .diary-char-count-number.complete { color: #007AFF; }
+
+    /* 恭喜弹窗 */
+    .congrats-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .congrats-modal.show {
+      display: flex;
+    }
+
+    .congrats-modal-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .congrats-modal-content {
+      position: relative;
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      text-align: center;
+      animation: congrats-bounce 0.5s ease;
+    }
+
+    @keyframes congrats-bounce {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .congrats-icon {
+      font-size: 64px;
+      margin-bottom: var(--space-md);
+    }
+
+    .congrats-title {
+      font-size: var(--font-xl);
+      font-weight: 700;
+      background: linear-gradient(90deg, #FF6B6B, #FF9500, #FFCC00, #34C759, #007AFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-md);
+    }
+
+    .congrats-text {
+      font-size: var(--font-lg);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+
+    .congrats-btn {
+      padding: var(--space-md) var(--space-xl);
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: var(--font-md);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .congrats-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* 灵感提问弹窗 */
+    .inspire-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .inspire-modal.show {
+      display: flex;
+    }
+
+    .inspire-modal-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .inspire-modal-content {
+      position: relative;
+      background: var(--bg-primary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-lg);
+      width: 90%;
+      max-width: 500px;
+      box-shadow: var(--shadow-medium);
+      animation: modal-slide-up 0.3s ease;
+    }
+
+    @keyframes modal-slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .inspire-modal-question {
+      font-size: var(--font-lg);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+      padding: var(--space-md);
+      background: linear-gradient(135deg, #FF6B6B20, #FF950020);
+      border-radius: var(--radius-lg);
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .inspire-modal-answer {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      font-size: var(--font-md);
+      line-height: 1.6;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .inspire-modal-answer:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+    }
+
+    .inspire-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .inspire-modal-btn {
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--radius-lg);
+      font-size: var(--font-md);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .inspire-modal-btn.cancel {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
+    .inspire-modal-btn.cancel:hover {
+      background: var(--divider);
+      color: var(--text-primary);
+    }
+
+    .inspire-modal-btn.confirm {
+      background: linear-gradient(135deg, #FF6B6B, #FF9500);
+      color: white;
+    }
+
+    .inspire-modal-btn.confirm:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .inspire-modal-btn.confirm:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .diary-editor-actions {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 768px) {
+      .diary-editor-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .diary-editor-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="diary-editor-page">
+    <!-- 编辑器头部 -->
+    <div class="diary-editor-header">
+      <div class="diary-editor-date">
+        <button class="back-btn" onclick="goBack()">
+          ← 返回
+        </button>
+        <input type="date" id="diaryDatePicker" onchange="onDateChange()">
+      </div>
+      <h1 class="diary-editor-title">写日记</h1>
+    </div>
+
+    <!-- 编辑器主体 -->
+    <div class="diary-editor-content">
+      <!-- 顶部信息栏：心情和天气 -->
+      <div class="diary-editor-info">
+        <div class="diary-info-item">
+          <span class="diary-info-label">心情：</span>
+          <div class="diary-mood-weather-btns" id="moodBtns">
+            <button class="diary-mini-btn" onclick="selectMood('happy')" data-mood="happy">😊</button>
+            <button class="diary-mini-btn" onclick="selectMood('good')" data-mood="good">🙂</button>
+            <button class="diary-mini-btn" onclick="selectMood('normal')" data-mood="normal">😐</button>
+            <button class="diary-mini-btn" onclick="selectMood('sad')" data-mood="sad">😢</button>
+          </div>
+        </div>
+        <div class="diary-info-item">
+          <span class="diary-info-label">天气：</span>
+          <div class="diary-mood-weather-btns" id="weatherBtns">
+            <button class="diary-mini-btn" onclick="selectWeather('sunny')" data-weather="sunny">☀️</button>
+            <button class="diary-mini-btn" onclick="selectWeather('cloudy')" data-weather="cloudy">☁️</button>
+            <button class="diary-mini-btn" onclick="selectWeather('rainy')" data-weather="rainy">🌧️</button>
+            <button class="diary-mini-btn" onclick="selectWeather('snowy')" data-weather="snowy">❄️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主编辑区 -->
+      <div class="diary-editor-main" style="flex: 1; display: flex;">
+        <textarea
+          class="diary-textarea"
+          id="diaryContent"
+          style="flex: 1; width: 100%;"
+          placeholder="在这里写下今天发生的有趣事情...&#10;&#10;可以写：&#10;• 今天最开心的事情&#10;• 学到了什么新知识&#10;• 和朋友之间的事情&#10;• 有什么愿望..."
+          oninput="onContentChange()"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- 悬浮工具栏 -->
+    <div class="diary-toolbar">
+      <!-- 时间线 -->
+      <div class="diary-toolbar-section">
+        <div class="diary-toolbar-title">⏰ 时间线</div>
+        <div class="time-buttons" id="timeButtons">
+          <button class="time-btn" onclick="insertTime('🌅 清晨 ')">清晨</button>
+          <button class="time-btn" onclick="insertTime('🌄 早上 ')">早上</button>
+          <button class="time-btn" onclick="insertTime('🍳 早饭 ')">早饭</button>
+          <button class="time-btn" onclick="insertTime('📚 上午 ')">上午</button>
+          <button class="time-btn" onclick="insertTime('☀️ 中午 ')">中午</button>
+          <button class="time-btn" onclick="insertTime('🍚 午饭 ')">午饭</button>
+          <button class="time-btn" onclick="insertTime('🌤️ 下午 ')">下午</button>
+          <button class="time-btn" onclick="insertTime('🌆 傍晚 ')">傍晚</button>
+          <button class="time-btn" onclick="insertTime('🍜 晚饭 ')">晚饭</button>
+          <button class="time-btn" onclick="insertTime('🌙 天黑 ')">天黑</button>
+          <button class="time-btn" onclick="insertTime('🌃 半夜 ')">半夜</button>
+          <button class="time-btn" onclick="insertTime('🌌 凌晨 ')">凌晨</button>
+        </div>
+      </div>
+
+      <!-- 灵感提问 -->
+      <div class="diary-toolbar-section">
+        <div class="diary-toolbar-title">💡 灵感提问</div>
+        <button class="inspire-btn" onclick="askInspire('今天最开心的事情是什么？')">今天最开心的事情是什么？</button>
+        <button class="inspire-btn" onclick="askInspire('今天有什么让我印象深刻的人？')">今天有什么印象深刻的人？</button>
+        <button class="inspire-btn" onclick="askInspire('今天学到了什么新知识或技能？')">今天学到了什么新知识？</button>
+        <button class="inspire-btn" onclick="askInspire('今天有什么让我感动的事情？')">今天有什么让我感动的事情？</button>
+        <button class="inspire-btn" onclick="askInspire('今天有没有和好朋友发生有趣的事情？')">今天和好朋友发生了什么？</button>
+        <button class="inspire-btn" onclick="askInspire('今天吃的最好吃的东西是什么？')">今天吃的最好吃的是什么？</button>
+        <button class="inspire-btn" onclick="askInspire('今天有什么让我担心或烦恼的事情？')">今天有什么烦恼的事情？</button>
+        <button class="inspire-btn" onclick="askInspire('明天我最大的愿望是什么？')">明天我最大的愿望是什么？</button>
+        <button class="inspire-btn" onclick="askInspire('如果可以重新度过今天，我会做什么改变？')">如果重新度过今天，我会...？</button>
+        <button class="inspire-btn" onclick="askInspire('今天最想对谁说什么话？')">今天最想对谁说什么？</button>
+      </div>
+
+      <!-- 快速插入 -->
+      <div class="diary-toolbar-section">
+        <div class="diary-toolbar-title">⚡ 快速插入</div>
+        <div class="quick-insert-btns">
+          <button class="quick-insert-btn" onclick="quickInsert('\\n\\n【今天的学习】\\n')">学习</button>
+          <button class="quick-insert-btn" onclick="quickInsert('\\n\\n【今天的心情】\\n')">心情</button>
+          <button class="quick-insert-btn" onclick="quickInsert('\\n\\n【和朋友】\\n')">朋友</button>
+          <button class="quick-insert-btn" onclick="quickInsert('\\n\\n【我的收获】\\n')">收获</button>
+          <button class="quick-insert-btn" onclick="quickInsert('\\n\\n【我的愿望】\\n')">愿望</button>
+          <button class="quick-insert-btn" onclick="quickInsert('\\n\\n【明天计划】\\n')">计划</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部：自动保存和按钮 -->
+    <div class="diary-editor-footer">
+      <div class="diary-char-count" id="charCountBox">
+        <span class="diary-char-count-label">📝 字数统计</span>
+        <div class="diary-char-count-bar">
+          <div class="diary-char-count-progress low" id="charProgress" style="width: 0%"></div>
+        </div>
+        <span class="diary-char-count-number low" id="charNumber">0 字</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <div class="diary-auto-save" id="autoSaveStatus">
+          💾 自动保存已开启
+        </div>
+        <div class="diary-editor-actions">
+          <button class="btn btn-secondary" onclick="deleteDiary()">🗑️ 删除</button>
+          <button class="btn btn-primary" onclick="saveAndGoBack()">💾 保存并返回</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 灵感提问弹窗 -->
+    <div class="inspire-modal" id="inspireModal">
+      <div class="inspire-modal-backdrop" onclick="closeInspireModal()"></div>
+      <div class="inspire-modal-content">
+        <div class="inspire-modal-question" id="inspireQuestion"></div>
+        <textarea
+          class="inspire-modal-answer"
+          id="inspireAnswer"
+          placeholder="在这里写下你的回答..."
+        ></textarea>
+        <div class="inspire-modal-actions">
+          <button class="inspire-modal-btn cancel" onclick="closeInspireModal()">取消</button>
+          <button class="inspire-modal-btn confirm" id="inspireConfirmBtn" onclick="confirmInspire()">插入日记</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 恭喜弹窗 -->
+    <div class="congrats-modal" id="congratsModal">
+      <div class="congrats-modal-backdrop" onclick="closeCongratsModal()"></div>
+      <div class="congrats-modal-content">
+        <div class="congrats-icon">🎉</div>
+        <div class="congrats-title">恭喜完成今日日记！</div>
+        <div class="congrats-text">你今天写了 <span id="congratsCount">0</span> 个字，真棒！</div>
+        <button class="congrats-btn" onclick="closeCongratsModal()">继续写日记</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script>
+    // 当前编辑的日期和状态
+    let currentDate = '';
+    let selectedMood = 'normal';
+    let selectedWeather = 'sunny';
+    let hasChanges = false;
+    let autoSaveTimer = null;
+
+    // 页面加载完成
+    document.addEventListener('DOMContentLoaded', () => {
+      // 获取 URL 参数或使用今天的日期
+      const params = new URLSearchParams(window.location.search);
+      currentDate = params.get('date') || getTodayStr();
+
+      // 设置日期选择器
+      document.getElementById('diaryDatePicker').value = currentDate;
+
+      // 加载已存在的日记
+      loadDiary();
+
+      // 监听内容变化
+      document.getElementById('diaryContent').addEventListener('input', onContentChange);
+    });
+
+    // 获取今天的日期字符串
+    function getTodayStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    // 加载日记
+    function loadDiary() {
+      const diary = ModuleData.diary.getByDate(currentDate);
+      if (diary) {
+        document.getElementById('diaryContent').value = diary.content;
+        selectedMood = diary.mood || 'normal';
+        selectedWeather = diary.weather || 'sunny';
+      } else {
+        document.getElementById('diaryContent').value = '';
+        selectedMood = 'normal';
+        selectedWeather = 'sunny';
+      }
+
+      // 更新选择状态
+      updateMoodSelection();
+      updateWeatherSelection();
+      updateSaveStatus('loaded');
+      updateCharCount();
+    }
+
+    // 选择心情
+    function selectMood(mood) {
+      selectedMood = mood;
+      updateMoodSelection();
+      onContentChange();
+    }
+
+    // 选择天气
+    function selectWeather(weather) {
+      selectedWeather = weather;
+      updateWeatherSelection();
+      onContentChange();
+    }
+
+    // 更新心情选择状态
+    function updateMoodSelection() {
+      document.querySelectorAll('#moodBtns .diary-mini-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.mood === selectedMood);
+      });
+    }
+
+    // 更新天气选择状态
+    function updateWeatherSelection() {
+      document.querySelectorAll('#weatherBtns .diary-mini-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.weather === selectedWeather);
+      });
+    }
+
+    // 统计数据变化
+    let notified300 = false;
+    let notified500 = false;
+    let notified800 = false;
+    let notified2000 = false;
+
+    // 更新字符统计
+    function updateCharCount() {
+      const content = document.getElementById('diaryContent').value;
+      // 统计中文字符（不含空格和换行）
+      const charCount = content.replace(/[\s\n\r]/g, '').length;
+      const progress = document.getElementById('charProgress');
+      const number = document.getElementById('charNumber');
+
+      // 计算进度百分比（以2000为100%）
+      const percent = Math.min((charCount / 2000) * 100, 100);
+
+      progress.style.width = percent + '%';
+      number.textContent = charCount + ' 字';
+
+      // 根据进度设置颜色
+      let level = 'low';
+      if (charCount >= 2000) {
+        level = 'complete';
+      } else if (charCount >= 800) {
+        level = 'high';
+      } else if (charCount >= 500) {
+        level = 'medium';
+      }
+
+      progress.className = 'diary-char-count-progress ' + level;
+      number.className = 'diary-char-count-number ' + level;
+
+      // 检查进度节点并弹出提醒
+      if (charCount >= 2000 && !notified2000) {
+        notified2000 = true;
+        showCongratsModal(charCount);
+      } else if (charCount >= 800 && !notified800) {
+        notified800 = true;
+        showMessage('太棒了！已经写了 ' + charCount + ' 字！', 'success');
+      } else if (charCount >= 500 && !notified500) {
+        notified500 = true;
+        showMessage('很好！已经写了 ' + charCount + ' 字！', 'success');
+      } else if (charCount >= 300 && !notified300) {
+        notified300 = true;
+        showMessage('不错！已经写了 ' + charCount + ' 字！', 'success');
+      }
+    }
+
+    // 显示恭喜弹窗
+    function showCongratsModal(count) {
+      document.getElementById('congratsCount').textContent = count;
+      document.getElementById('congratsModal').classList.add('show');
+    }
+
+    // 关闭恭喜弹窗
+    function closeCongratsModal() {
+      document.getElementById('congratsModal').classList.remove('show');
+    }
+
+    // 插入时间线
+    function insertTime(timeLabel) {
+      const textarea = document.getElementById('diaryContent');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      const before = text.substring(0, start);
+      const after = text.substring(end);
+      textarea.value = before + timeLabel + after;
+      textarea.focus();
+      textarea.setSelectionRange(start + timeLabel.length, start + timeLabel.length);
+      onContentChange();
+    }
+
+    // 灵感提问 - 打开弹窗
+    let currentInspireQuestion = '';
+
+    function askInspire(question) {
+      currentInspireQuestion = question;
+      document.getElementById('inspireQuestion').textContent = question;
+      document.getElementById('inspireAnswer').value = '';
+      document.getElementById('inspireConfirmBtn').disabled = true;
+      document.getElementById('inspireModal').classList.add('show');
+      document.getElementById('inspireAnswer').focus();
+
+      // 监听输入变化
+      document.getElementById('inspireAnswer').oninput = function() {
+        document.getElementById('inspireConfirmBtn').disabled = !this.value.trim();
+      };
+    }
+
+    // 关闭灵感弹窗
+    function closeInspireModal() {
+      document.getElementById('inspireModal').classList.remove('show');
+      currentInspireQuestion = '';
+    }
+
+    // 确认插入
+    function confirmInspire() {
+      const answer = document.getElementById('inspireAnswer').value.trim();
+      if (answer) {
+        const textarea = document.getElementById('diaryContent');
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const text = textarea.value;
+
+        // 插入回答内容
+        const content = '\n' + answer;
+        const before = text.substring(0, start);
+        const after = text.substring(end);
+        textarea.value = before + content + after;
+        textarea.focus();
+        textarea.setSelectionRange(start + content.length, start + content.length);
+        onContentChange();
+
+        // 关闭弹窗
+        closeInspireModal();
+        showMessage('已插入回答', 'success');
+      }
+    }
+
+    // 监听回车键提交（Ctrl+Enter）
+    document.addEventListener('keydown', function(e) {
+      if (document.getElementById('inspireModal').classList.contains('show')) {
+        if (e.ctrlKey && e.key === 'Enter') {
+          e.preventDefault();
+          confirmInspire();
+        }
+        if (e.key === 'Escape') {
+          closeInspireModal();
+        }
+      }
+    });
+
+    // 快速插入模板
+    function quickInsert(template) {
+      const textarea = document.getElementById('diaryContent');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      const before = text.substring(0, start);
+      const after = text.substring(end);
+      textarea.value = before + template + after;
+      textarea.focus();
+      textarea.setSelectionRange(start + template.length, start + template.length);
+      onContentChange();
+    }
+
+    // 日期变化
+    function onDateChange() {
+      const newDate = document.getElementById('diaryDatePicker').value;
+
+      // 如果有未保存的内容，提示用户
+      if (hasChanges) {
+        if (!confirm('当前内容未保存，确定要切换日期吗？')) {
+          document.getElementById('diaryDatePicker').value = currentDate;
+          return;
+        }
+      }
+
+      currentDate = newDate;
+      loadDiary();
+      hasChanges = false;
+      updateSaveStatus('loaded');
+    }
+
+    // 内容变化
+    function onContentChange() {
+      hasChanges = true;
+      updateSaveStatus('editing');
+      updateCharCount();
+
+      // 自动保存（debounce）
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(autoSave, 2000);
+    }
+
+    // 自动保存
+    function autoSave() {
+      const content = document.getElementById('diaryContent').value.trim();
+
+      if (content) {
+        ModuleData.diary.add(currentDate, content, selectedMood, selectedWeather);
+        updateSaveStatus('saved');
+        hasChanges = false;
+      }
+    }
+
+    // 更新保存状态显示
+    function updateSaveStatus(status) {
+      const statusEl = document.getElementById('autoSaveStatus');
+
+      switch(status) {
+        case 'editing':
+          statusEl.className = 'diary-auto-save saving';
+          statusEl.innerHTML = '⏳ 正在保存...';
+          break;
+        case 'saved':
+          statusEl.className = 'diary-auto-save saved';
+          statusEl.innerHTML = '✅ 已自动保存';
+          break;
+        case 'loaded':
+        default:
+          statusEl.className = 'diary-auto-save';
+          statusEl.innerHTML = '💾 自动保存已开启';
+          break;
+      }
+    }
+
+    // 删除日记
+    function deleteDiary() {
+      if (confirm('确定要删除这篇日记吗？删除后无法恢复！')) {
+        const diary = ModuleData.diary.getByDate(currentDate);
+        if (diary) {
+          ModuleData.diary.delete(diary.id);
+          showMessage('日记已删除', 'success');
+          setTimeout(goBack, 1000);
+        }
+      }
+    }
+
+    // 保存并返回
+    function saveAndGoBack() {
+      // 先保存
+      const content = document.getElementById('diaryContent').value.trim();
+
+      if (content) {
+        ModuleData.diary.add(currentDate, content, selectedMood, selectedWeather);
+        showMessage('日记已保存', 'success');
+      }
+
+      // 返回列表页
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 500);
+    }
+
+    // 返回列表页
+    function goBack() {
+      // 如果有未保存的内容，先保存
+      if (hasChanges) {
+        autoSave();
+      }
+
+      window.location.href = 'index.html';
+    }
+
+    // 显示消息
+    function showMessage(text, type) {
+      const msg = document.createElement('div');
+      msg.textContent = text;
+      msg.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${type === 'success' ? '#34C759' : '#FF3B30'};
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        z-index: 1000;
+      `;
+      document.body.appendChild(msg);
+      setTimeout(() => msg.remove(), 2000);
+    }
+
+    // 监听键盘快捷键
+    document.addEventListener('keydown', (e) => {
+      // Ctrl+S 保存并返回
+      if (e.ctrlKey && e.key === 's') {
+        e.preventDefault();
+        saveAndGoBack();
+      }
+    });
+  </script>
+</body>
+</html>

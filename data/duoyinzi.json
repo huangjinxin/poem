@@ -1,0 +1,1242 @@
+{
+  "description": "古诗文多音字数据库 - 包含常见多音字的不同读音和组词示例",
+  "version": "1.0.0",
+  "source": "基于古诗文常见多音字整理",
+  "data": {
+    "还": {
+      "default": "huán",
+      "readings": [
+        {
+          "pinyin": "huán",
+          "syllable": "huan2",
+          "examples": ["还乡", "退还", "归还", "偿还", "返还原"]
+        },
+        {
+          "pinyin": "hái",
+          "syllable": "hai2",
+          "examples": ["还有", "还是", "还是", "还在", "还好"]
+        }
+      ]
+    },
+    "行": {
+      "default": "xíng",
+      "readings": [
+        {
+          "pinyin": "xíng",
+          "syllable": "xing2",
+          "examples": ["行走", "行动", "品行", "发行", "旅行"]
+        },
+        {
+          "pinyin": "háng",
+          "syllable": "hang2",
+          "examples": ["银行", "行业", "行列", "发行", "行当"]
+        }
+      ]
+    },
+    "得": {
+      "default": "dé",
+      "readings": [
+        {
+          "pinyin": "dé",
+          "syllable": "de2",
+          "examples": ["得到", "获得", "得知", "得意", "心满意得"]
+        },
+        {
+          "pinyin": "děi",
+          "syllable": "dei3",
+          "examples": ["得要", "就得", "必须得"]
+        },
+        {
+          "pinyin": "de",
+          "syllable": "de0",
+          "examples": ["跑得快", "说得对", "看得出"]
+        }
+      ]
+    },
+    "落": {
+      "default": "luò",
+      "readings": [
+        {
+          "pinyin": "luò",
+          "syllable": "luo4",
+          "examples": ["落下", "部落", "坠落", "落实", "落幕"]
+        },
+        {
+          "pinyin": "là",
+          "syllable": "la4",
+          "examples": ["落下东西", "丢三落四", "落下"]
+        },
+        {
+          "pinyin": "lào",
+          "syllable": "lao4",
+          "examples": ["落枕", "落汗", "落物价"]
+        }
+      ]
+    },
+    "凿": {
+      "default": "záo",
+      "readings": [
+        {
+          "pinyin": "záo",
+          "syllable": "zao2",
+          "examples": ["凿开", "开凿", "凿孔", "钻凿", "万凿"]
+        },
+        {
+          "pinyin": "zuò",
+          "syllable": "zuo4",
+          "examples": ["确凿", "穿凿"]
+        }
+      ]
+    },
+    "一": {
+      "default": "yī",
+      "readings": [
+        {
+          "pinyin": "yī",
+          "syllable": "yi1",
+          "examples": ["一个", "第一", "一体", "唯一"]
+        },
+        {
+          "pinyin": "yì",
+          "syllable": "yi4",
+          "examples": ["一致", "统一", "一意孤行"]
+        }
+      ]
+    },
+    "骨": {
+      "default": "gǔ",
+      "readings": [
+        {
+          "pinyin": "gǔ",
+          "syllable": "gu3",
+          "examples": ["骨头", "粉骨", "骨骼", "骨头"]
+        },
+        {
+          "pinyin": "gū",
+          "syllable": "gu1",
+          "examples": ["骨碌", "骨朵儿"]
+        }
+      ]
+    },
+    "等": {
+      "default": "děng",
+      "readings": [
+        {
+          "pinyin": "děng",
+          "syllable": "deng3",
+          "examples": ["等于", "等待", "等闲", "等到"]
+        },
+        {
+          "pinyin": "dēng",
+          "syllable": "deng1",
+          "examples": ["等蹬"]
+        }
+      ]
+    },
+    "不": {
+      "default": "bù",
+      "readings": [
+        {
+          "pinyin": "bù",
+          "syllable": "bu4",
+          "examples": ["不是", "不能", "不要", "不错"]
+        },
+        {
+          "pinyin": "fǒu",
+          "syllable": "fou3",
+          "examples": ["不然", "是否", "否则"]
+        }
+      ]
+    },
+    "重": {
+      "default": "zhòng",
+      "readings": [
+        {
+          "pinyin": "zhòng",
+          "syllable": "zhong4",
+          "examples": ["重要", "轻重", "严重", "尊重", "重点"]
+        },
+        {
+          "pinyin": "chóng",
+          "syllable": "chong2",
+          "examples": ["重复", "重来", "重逢", "重新", "双重"]
+        }
+      ]
+    },
+    "觉": {
+      "default": "jué",
+      "readings": [
+        {
+          "pinyin": "jué",
+          "syllable": "jue2",
+          "examples": ["感觉", "觉得", "觉悟", "觉醒", "知觉"]
+        },
+        {
+          "pinyin": "jiào",
+          "syllable": "jiao4",
+          "examples": ["睡觉", "午觉", "觉醒", "懒觉"]
+        }
+      ]
+    },
+    "教": {
+      "default": "jiào",
+      "readings": [
+        {
+          "pinyin": "jiào",
+          "syllable": "jiao4",
+          "examples": ["教师", "教育", "教室", "请教", "教导"]
+        },
+        {
+          "pinyin": "jiāo",
+          "syllable": "jiao1",
+          "examples": ["教书本", "教学生", "教唱歌"]
+        }
+      ]
+    },
+    "为": {
+      "default": "wèi",
+      "readings": [
+        {
+          "pinyin": "wèi",
+          "syllable": "wei4",
+          "examples": ["因为", "为何", "为了", "为着"]
+        },
+        {
+          "pinyin": "wéi",
+          "syllable": "wei2",
+          "examples": ["成为", "作为", "认为", "行为"]
+        }
+      ]
+    },
+    "折": {
+      "default": "zhé",
+      "readings": [
+        {
+          "pinyin": "zhé",
+          "syllable": "zhe2",
+          "examples": ["折断", "曲折", "骨折", "折扣", "折纸"]
+        },
+        {
+          "pinyin": "shé",
+          "syllable": "she2",
+          "examples": ["折本", "折耗", "折干"]
+        }
+      ]
+    },
+    "兴": {
+      "default": "xìng",
+      "readings": [
+        {
+          "pinyin": "xìng",
+          "syllable": "xing4",
+          "examples": ["高兴", "兴趣", "兴致", "扫兴", "助兴"]
+        },
+        {
+          "pinyin": "xīng",
+          "syllable": "xing1",
+          "examples": ["兴奋", "振兴", "兴起", "复兴", "兴办"]
+        }
+      ]
+    },
+    "丧": {
+      "default": "sāng",
+      "readings": [
+        {
+          "pinyin": "sāng",
+          "syllable": "sang1",
+          "examples": ["丧事", "丧礼", "丧亡", "治丧"]
+        },
+        {
+          "pinyin": "sàng",
+          "syllable": "sang4",
+          "examples": ["丧失", "丧气", "丧命", "沮丧", "沦丧"]
+        }
+      ]
+    },
+    "咽": {
+      "default": "yān",
+      "readings": [
+        {
+          "pinyin": "yān",
+          "syllable": "yan1",
+          "examples": ["咽喉", "咽炎", "咽部", "狼吞虎咽"]
+        },
+        {
+          "pinyin": "yàn",
+          "syllable": "yan4",
+          "examples": ["吞咽", "咽下", "细嚼慢咽", "狼咽"]
+        },
+        {
+          "pinyin": "yè",
+          "syllable": "ye4",
+          "examples": ["呜咽", "悲咽", "哽咽", "咽泣"]
+        }
+      ]
+    },
+    "浑": {
+      "default": "hún",
+      "readings": [
+        {
+          "pinyin": "hún",
+          "syllable": "hun2",
+          "examples": ["浑身", "浑浊", "浑水", "雄浑", "浑厚"]
+        },
+        {
+          "pinyin": "gǔn",
+          "syllable": "gun3",
+          "examples": ["浑珠子"]
+        }
+      ]
+    },
+    "骑": {
+      "default": "qí",
+      "readings": [
+        {
+          "pinyin": "qí",
+          "syllable": "qi2",
+          "examples": ["骑马", "骑兵", "骑射", "骑乘"]
+        },
+        {
+          "pinyin": "jì",
+          "syllable": "ji4",
+          "examples": ["骑缝"]
+        }
+      ]
+    },
+    "泊": {
+      "default": "bó",
+      "readings": [
+        {
+          "pinyin": "bó",
+          "syllable": "bo2",
+          "examples": ["停泊", "漂泊", "泊位", "淡泊"]
+        },
+        {
+          "pinyin": "pō",
+          "syllable": "po1",
+          "examples": ["湖泊", "血泊", "水泊"]
+        }
+      ]
+    },
+    "朝": {
+      "default": "cháo",
+      "readings": [
+        {
+          "pinyin": "cháo",
+          "syllable": "chao2",
+          "examples": ["朝代", "唐朝", "朝廷", "朝向", "朝晖"]
+        },
+        {
+          "pinyin": "zhāo",
+          "syllable": "zhao1",
+          "examples": ["朝气", "朝阳", "朝霞", "今朝", "朝三暮四"]
+        }
+      ]
+    },
+    "解": {
+      "default": "jiě",
+      "readings": [
+        {
+          "pinyin": "jiě",
+          "syllable": "jie3",
+          "examples": ["解决", "解放", "解答", "解释", "了解"]
+        },
+        {
+          "pinyin": "jiè",
+          "syllable": "jie4",
+          "examples": ["押解", "解送", "起解"]
+        },
+        {
+          "pinyin": "xiè",
+          "syllable": "xie4",
+          "examples": ["解数", "浑身解数"]
+        }
+      ]
+    },
+    "塞": {
+      "default": "sài",
+      "readings": [
+        {
+          "pinyin": "sài",
+          "syllable": "sai4",
+          "examples": ["塞外", "边塞", "要塞", "塞北", "关塞"]
+        },
+        {
+          "pinyin": "sāi",
+          "syllable": "sai1",
+          "examples": ["塞住", "堵塞", "耳塞", "瓶塞"]
+        },
+        {
+          "pinyin": "sè",
+          "syllable": "se4",
+          "examples": ["阻塞", "闭塞", "堵塞"]
+        }
+      ]
+    },
+    "铺": {
+      "default": "pū",
+      "readings": [
+        {
+          "pinyin": "pū",
+          "syllable": "pu1",
+          "examples": ["铺床", "铺垫", "铺设", "铺开"]
+        },
+        {
+          "pinyin": "pù",
+          "syllable": "pu4",
+          "examples": ["店铺", "铺面", "药店", "杂货铺"]
+        }
+      ]
+    },
+    "担": {
+      "default": "dān",
+      "readings": [
+        {
+          "pinyin": "dān",
+          "syllable": "dan1",
+          "examples": ["担心", "担当", "担任", "担忧"]
+        },
+        {
+          "pinyin": "dàn",
+          "syllable": "dan4",
+          "examples": ["担子", "重担", "扁担", "重担"]
+        }
+      ]
+    },
+    "据": {
+      "default": "jù",
+      "readings": [
+        {
+          "pinyin": "jù",
+          "syllable": "ju4",
+          "examples": ["根据", "证据", "依据", "数据", "占据"]
+        },
+        {
+          "pinyin": "jū",
+          "syllable": "ju1",
+          "examples": ["据据", "拮据"]
+        }
+      ]
+    },
+    "笼": {
+      "default": "lóng",
+      "readings": [
+        {
+          "pinyin": "lóng",
+          "syllable": "long2",
+          "examples": ["笼子", "鸟笼", "牢笼", "蒸笼"]
+        },
+        {
+          "pinyin": "lǒng",
+          "syllable": "long3",
+          "examples": ["笼罩", "笼络", "烟笼雾锁"]
+        }
+      ]
+    },
+    "尽": {
+      "default": "jìn",
+      "readings": [
+        {
+          "pinyin": "jìn",
+          "syllable": "jin4",
+          "examples": ["尽头", "尽力", "尽情", "尽兴", "尽管"]
+        },
+        {
+          "pinyin": "jǐn",
+          "syllable": "jin3",
+          "examples": ["尽管", "尽先", "须尽"]
+        }
+      ]
+    },
+    "累": {
+      "default": "lèi",
+      "readings": [
+        {
+          "pinyin": "lèi",
+          "syllable": "lei4",
+          "examples": ["劳累", "疲累", "累人", "受累"]
+        },
+        {
+          "pinyin": "léi",
+          "syllable": "lei2",
+          "examples": ["累赘", "积累", "累年", "果实累累"]
+        },
+        {
+          "pinyin": "lěi",
+          "syllable": "lei3",
+          "examples": ["累计", "累次", "连累"]
+        }
+      ]
+    },
+    "脉": {
+      "default": "mài",
+      "readings": [
+        {
+          "pinyin": "mài",
+          "syllable": "mai4",
+          "examples": ["脉搏", "山脉", "矿脉", "叶脉", "血脉"]
+        },
+        {
+          "pinyin": "mò",
+          "syllable": "mo4",
+          "examples": ["脉脉含情"]
+        }
+      ]
+    },
+    "吐": {
+      "default": "tǔ",
+      "readings": [
+        {
+          "pinyin": "tǔ",
+          "syllable": "tu3",
+          "examples": ["吐露", "吐气", "吐字", "谈吐"]
+        },
+        {
+          "pinyin": "tù",
+          "syllable": "tu4",
+          "examples": ["吐血", "呕吐", "上吐下泻"]
+        }
+      ]
+    },
+    "间": {
+      "default": "jiān",
+      "readings": [
+        {
+          "pinyin": "jiān",
+          "syllable": "jian1",
+          "examples": ["中间", "时间", "空间", "人间", "期间"]
+        },
+        {
+          "pinyin": "jiàn",
+          "syllable": "jian4",
+          "examples": ["间隔", "间接", "间或", "离间", "挑拨离间"]
+        }
+      ]
+    },
+    "传": {
+      "default": "chuán",
+      "readings": [
+        {
+          "pinyin": "chuán",
+          "syllable": "chuan2",
+          "examples": ["传统", "传承", "传达", "传说", "流传"]
+        },
+        {
+          "pinyin": "zhuàn",
+          "syllable": "zhuan4",
+          "examples": ["自传", "列传", "评传", "传记"]
+        }
+      ]
+    },
+    "数": {
+      "default": "shù",
+      "readings": [
+        {
+          "pinyin": "shù",
+          "syllable": "shu4",
+          "examples": ["数学", "数字", "数量", "次数", "分数"]
+        },
+        {
+          "pinyin": "shǔ",
+          "syllable": "shu3",
+          "examples": ["数数", "数说", "数典忘祖", "数落"]
+        },
+        {
+          "pinyin": "cù",
+          "syllable": "cu4",
+          "examples": ["数见不鲜", "数数"]
+        }
+      ]
+    },
+    "待": {
+      "default": "dài",
+      "readings": [
+        {
+          "pinyin": "dài",
+          "syllable": "dai4",
+          "examples": ["等待", "待遇", "接待", "招待", "待命"]
+        },
+        {
+          "pinyin": "dāi",
+          "syllable": "dai1",
+          "examples": ["待会儿"]
+        }
+      ]
+    },
+    "相": {
+      "default": "xiāng",
+      "readings": [
+        {
+          "pinyin": "xiāng",
+          "syllable": "xiang1",
+          "examples": ["相互", "相同", "相信", "相交", "相像"]
+        },
+        {
+          "pinyin": "xiàng",
+          "syllable": "xiang4",
+          "examples": ["相片", "首相", "长相", "相貌", "相国"]
+        }
+      ]
+    },
+    "空": {
+      "default": "kōng",
+      "readings": [
+        {
+          "pinyin": "kōng",
+          "syllable": "kong1",
+          "examples": ["空气", "天空", "空间", "空洞", "空中"]
+        },
+        {
+          "pinyin": "kòng",
+          "syllable": "kong4",
+          "examples": ["空白", "空闲", "空地", "抽空", "空缺"]
+        }
+      ]
+    },
+    "量": {
+      "default": "liàng",
+      "readings": [
+        {
+          "pinyin": "liàng",
+          "syllable": "liang4",
+          "examples": ["力量", "重量", "大量", "胆量", "气量"]
+        },
+        {
+          "pinyin": "liáng",
+          "syllable": "liang2",
+          "examples": ["测量", "量度", "丈量", "思量", "估量"]
+        }
+      ]
+    },
+    "难": {
+      "default": "nán",
+      "readings": [
+        {
+          "pinyin": "nán",
+          "syllable": "nan2",
+          "examples": ["困难", "难过", "难受", "难说", "难写"]
+        },
+        {
+          "pinyin": "nàn",
+          "syllable": "nan4",
+          "examples": ["灾难", "遇难", "逃难", "责难", "非难"]
+        }
+      ]
+    },
+    "场": {
+      "default": "chǎng",
+      "readings": [
+        {
+          "pinyin": "chǎng",
+          "syllable": "chang3",
+          "examples": ["场地", "场合", "场景", "广场", "市场"]
+        },
+        {
+          "pinyin": "cháng",
+          "syllable": "chang2",
+          "examples": ["场院", "打场", "扬场", "一场大雨"]
+        }
+      ]
+    },
+    "把": {
+      "default": "bǎ",
+      "readings": [
+        {
+          "pinyin": "bǎ",
+          "syllable": "ba3",
+          "examples": ["把关", "把握", "把持", "把门"]
+        },
+        {
+          "pinyin": "bà",
+          "syllable": "ba4",
+          "examples": ["刀把", "话把儿"]
+        }
+      ]
+    },
+    "涨": {
+      "default": "zhǎng",
+      "readings": [
+        {
+          "pinyin": "zhǎng",
+          "syllable": "zhang3",
+          "examples": ["上涨", "涨价", "潮涨", "高涨", "涨幅"]
+        },
+        {
+          "pinyin": "zhàng",
+          "syllable": "zhang4",
+          "examples": ["涨红", "头脑发涨"]
+        }
+      ]
+    },
+    "恶": {
+      "default": "è",
+      "readings": [
+        {
+          "pinyin": "è",
+          "syllable": "e4",
+          "examples": ["恶人", "恶意", "罪恶", "凶恶", "恶习"]
+        },
+        {
+          "pinyin": "ě",
+          "syllable": "e3",
+          "examples": ["恶心", "令人恶心"]
+        },
+        {
+          "pinyin": "wù",
+          "syllable": "wu4",
+          "examples": ["厌恶", "可恶", "憎恶"]
+        }
+      ]
+    },
+    "没": {
+      "default": "méi",
+      "readings": [
+        {
+          "pinyin": "méi",
+          "syllable": "mei2",
+          "examples": ["没有", "没关系", "没完", "没错"]
+        },
+        {
+          "pinyin": "mò",
+          "syllable": "mo4",
+          "examples": ["淹没", "埋没", "没收", "没落"]
+        }
+      ]
+    },
+    "少": {
+      "default": "shǎo",
+      "readings": [
+        {
+          "pinyin": "shǎo",
+          "syllable": "shao3",
+          "examples": ["少许", "少量", "多少", "少有", "少数"]
+        },
+        {
+          "pinyin": "shào",
+          "syllable": "shao4",
+          "examples": ["少年", "少将", "少校", "老少"]
+        }
+      ]
+    },
+    "校": {
+      "default": "xiào",
+      "readings": [
+        {
+          "pinyin": "xiào",
+          "syllable": "xiao4",
+          "examples": ["学校", "校园", "高校", "母校"]
+        },
+        {
+          "pinyin": "jiào",
+          "syllable": "jiao4",
+          "examples": ["校对", "校订", "校正", "校点"]
+        }
+      ]
+    },
+    "缝": {
+      "default": "féng",
+      "readings": [
+        {
+          "pinyin": "féng",
+          "syllable": "feng2",
+          "examples": ["缝补", "缝合", "缝纫", "裁缝"]
+        },
+        {
+          "pinyin": "fèng",
+          "syllable": "feng4",
+          "examples": ["缝隙", "门缝", "裂缝", "见缝插针"]
+        }
+      ]
+    },
+    "亲": {
+      "default": "qīn",
+      "readings": [
+        {
+          "pinyin": "qīn",
+          "syllable": "qin1",
+          "examples": ["亲人", "亲情", "亲近", "亲手", "亲戚"]
+        },
+        {
+          "pinyin": "qìng",
+          "syllable": "qing4",
+          "examples": ["亲家"]
+        }
+      ]
+    },
+    "论": {
+      "default": "lùn",
+      "readings": [
+        {
+          "pinyin": "lùn",
+          "syllable": "lun4",
+          "examples": ["论文", "讨论", "理论", "舆论", "评论"]
+        },
+        {
+          "pinyin": "lún",
+          "syllable": "lun2",
+          "examples": ["论语"]
+        }
+      ]
+    },
+    "圈": {
+      "default": "quān",
+      "readings": [
+        {
+          "pinyin": "quān",
+          "syllable": "quan1",
+          "examples": ["圆圈", "圈套", "圈子", "包围"]
+        },
+        {
+          "pinyin": "juàn",
+          "syllable": "juan4",
+          "examples": ["猪圈", "圈养"]
+        },
+        {
+          "pinyin": "juān",
+          "syllable": "juan1",
+          "examples": ["圈禁", "把犯人圈起来"]
+        }
+      ]
+    },
+    "弹": {
+      "default": "tán",
+      "readings": [
+        {
+          "pinyin": "tán",
+          "syllable": "tan2",
+          "examples": ["弹钢琴", "弹跳", "弹簧", "弹性"]
+        },
+        {
+          "pinyin": "dàn",
+          "syllable": "dan4",
+          "examples": ["子弹", "弹药", "炮弹", "炸弹"]
+        }
+      ]
+    },
+    "累": {
+      "default": "lèi",
+      "readings": [
+        {
+          "pinyin": "lèi",
+          "syllable": "lei4",
+          "examples": ["劳累", "疲累", "累人", "受累", "积累"]
+        },
+        {
+          "pinyin": "léi",
+          "syllable": "lei2",
+          "examples": ["累赘", "累年", "果实累累"]
+        },
+        {
+          "pinyin": "lěi",
+          "syllable": "lei3",
+          "examples": ["累计", "累次", "连累"]
+        }
+      ]
+    },
+    "给": {
+      "default": "gěi",
+      "readings": [
+        {
+          "pinyin": "gěi",
+          "syllable": "gei3",
+          "examples": ["给你", "送给", "交给", "让给"]
+        },
+        {
+          "pinyin": "jǐ",
+          "syllable": "ji3",
+          "examples": ["给养", "供给", "配给", "自给自足"]
+        }
+      ]
+    },
+    "咳": {
+      "default": "ké",
+      "readings": [
+        {
+          "pinyin": "ké",
+          "syllable": "ke2",
+          "examples": ["咳嗽", "干咳"]
+        },
+        {
+          "pinyin": "hāi",
+          "syllable": "hai1",
+          "examples": ["咳声叹气"]
+        }
+      ]
+    },
+    "丧": {
+      "default": "sāng",
+      "readings": [
+        {
+          "pinyin": "sāng",
+          "syllable": "sang1",
+          "examples": ["丧事", "丧礼", "治丧", "报丧"]
+        },
+        {
+          "pinyin": "sàng",
+          "syllable": "sang4",
+          "examples": ["丧失", "丧气", "丧命", "沮丧", "沦丧"]
+        }
+      ]
+    },
+    "壳": {
+      "default": "ké",
+      "readings": [
+        {
+          "pinyin": "ké",
+          "syllable": "ke2",
+          "examples": ["贝壳", "蛋壳", "的外壳", "乌龟壳"]
+        },
+        {
+          "pinyin": "qiào",
+          "syllable": "qiao4",
+          "examples": ["地壳", "甲壳", "金蝉脱壳"]
+        }
+      ]
+    },
+    "宁": {
+      "default": "níng",
+      "readings": [
+        {
+          "pinyin": "níng",
+          "syllable": "ning2",
+          "examples": ["宁静", "安宁", "宁夏", "康宁"]
+        },
+        {
+          "pinyin": "nìng",
+          "syllable": "ning4",
+          "examples": ["宁可", "宁愿", "宁为玉碎"]
+        }
+      ]
+    },
+    "咽": {
+      "default": "yān",
+      "readings": [
+        {
+          "pinyin": "yān",
+          "syllable": "yan1",
+          "examples": ["咽喉", "咽炎", "咽部"]
+        },
+        {
+          "pinyin": "yàn",
+          "syllable": "yan4",
+          "examples": ["吞咽", "咽下", "狼吞虎咽"]
+        },
+        {
+          "pinyin": "yè",
+          "syllable": "ye4",
+          "examples": ["呜咽", "哽咽", "悲咽"]
+        }
+      ]
+    },
+    "艾": {
+      "default": "ài",
+      "readings": [
+        {
+          "pinyin": "ài",
+          "syllable": "ai4",
+          "examples": ["艾草", "艾灸", "少艾"]
+        },
+        {
+          "pinyin": "yì",
+          "syllable": "yi4",
+          "examples": ["自怨自艾"]
+        }
+      ]
+    },
+    "扁": {
+      "default": "biǎn",
+      "readings": [
+        {
+          "pinyin": "biǎn",
+          "syllable": "bian3",
+          "examples": ["扁担", "扁平", "扁豆", "扁鹊"]
+        },
+        {
+          "pinyin": "piān",
+          "syllable": "pian1",
+          "examples": ["扁舟"]
+        }
+      ]
+    },
+    "石": {
+      "default": "shí",
+      "readings": [
+        {
+          "pinyin": "shí",
+          "syllable": "shi2",
+          "examples": ["石头", "岩石", "石碑", "宝石", "石灰"]
+        },
+        {
+          "pinyin": "dàn",
+          "syllable": "dan4",
+          "examples": ["一石米"]
+        }
+      ]
+    },
+    "钻": {
+      "default": "zuān",
+      "readings": [
+        {
+          "pinyin": "zuān",
+          "syllable": "zuan1",
+          "examples": ["钻研", "钻孔", "钻探", "钻井"]
+        },
+        {
+          "pinyin": "zuàn",
+          "syllable": "zuan4",
+          "examples": ["钻石", "钻头", "电钻"]
+        }
+      ]
+    },
+    "壳": {
+      "default": "shā",
+      "readings": [
+        {
+          "pinyin": "shā",
+          "syllable": "sha1",
+          "examples": ["沙发", "杀伤", "沙土", "风沙"]
+        },
+        {
+          "pinyin": "shà",
+          "syllable": "sha4",
+          "examples": ["大沙", "沙子"]
+        }
+      ]
+    },
+    "匀": {
+      "default": "yún",
+      "readings": [
+        {
+          "pinyin": "yún",
+          "syllable": "yun2",
+          "examples": ["匀称", "均匀", "匀净"]
+        },
+        {
+          "pinyin": "yūn",
+          "syllable": "yun1",
+          "examples": ["气匀"]
+        }
+      ]
+    },
+    "要": {
+      "default": "yào",
+      "readings": [
+        {
+          "pinyin": "yào",
+          "syllable": "yao4",
+          "examples": ["要留", "重要", "要点", "需要", "只要"]
+        },
+        {
+          "pinyin": "yāo",
+          "syllable": "yao1",
+          "examples": ["要求", "要挟", "要强"]
+        }
+      ]
+    },
+    "燕": {
+      "default": "yàn",
+      "readings": [
+        {
+          "pinyin": "yàn",
+          "syllable": "yan4",
+          "examples": ["燕子", "燕雀", "燕子飞来"]
+        },
+        {
+          "pinyin": "yān",
+          "syllable": "yan1",
+          "examples": ["燕国", "范阳"]
+        }
+      ]
+    },
+    "春": {
+      "default": "chūn",
+      "readings": [
+        {
+          "pinyin": "chūn",
+          "syllable": "chun1",
+          "examples": ["春天", "春风", "春雨", "春晓"]
+        }
+      ]
+    },
+    "晓": {
+      "default": "xiǎo",
+      "readings": [
+        {
+          "pinyin": "xiǎo",
+          "syllable": "xiao3",
+          "examples": ["春晓", "破晓", "知晓", "晓得"]
+        }
+      ]
+    },
+    "夜": {
+      "default": "yè",
+      "readings": [
+        {
+          "pinyin": "yè",
+          "syllable": "ye4",
+          "examples": ["静夜", "夜晚", "夜色", "夜思"]
+        }
+      ]
+    },
+    "思": {
+      "default": "sī",
+      "readings": [
+        {
+          "pinyin": "sī",
+          "syllable": "si1",
+          "examples": ["静夜思", "相思", "思念", "意思", "心思"]
+        },
+        {
+          "pinyin": "sì",
+          "syllable": "si4",
+          "examples": ["思考", "思绪"]
+        }
+      ]
+    },
+    "床": {
+      "default": "chuáng",
+      "readings": [
+        {
+          "pinyin": "chuáng",
+          "syllable": "chuang2",
+          "examples": ["床前", "床上", "床铺", "卧床"]
+        }
+      ]
+    },
+    "明": {
+      "default": "míng",
+      "readings": [
+        {
+          "pinyin": "míng",
+          "syllable": "ming2",
+          "examples": ["明月", "明白", "光明", "清明"]
+        },
+        {
+          "pinyin": "míng",
+          "syllable": "ming2",
+          "examples": ["明日", "明朝"]
+        }
+      ]
+    },
+    "疑": {
+      "default": "yí",
+      "readings": [
+        {
+          "pinyin": "yí",
+          "syllable": "yi2",
+          "examples": ["疑是", "怀疑", "疑惑", "疑心"]
+        }
+      ]
+    },
+    "霜": {
+      "default": "shuāng",
+      "readings": [
+        {
+          "pinyin": "shuāng",
+          "syllable": "shuang1",
+          "examples": ["霜降", "冰霜", "霜冻", "霜雪"]
+        }
+      ]
+    },
+    "举": {
+      "default": "jǔ",
+      "readings": [
+        {
+          "pinyin": "jǔ",
+          "syllable": "ju3",
+          "examples": ["举头", "举手", "举起", "抬举", "选举"]
+        }
+      ]
+    },
+    "望": {
+      "default": "wàng",
+      "readings": [
+        {
+          "pinyin": "wàng",
+          "syllable": "wang4",
+          "examples": ["望月", "看望", "希望", "盼望", "张望"]
+        }
+      ]
+    },
+    "低": {
+      "default": "dī",
+      "readings": [
+        {
+          "pinyin": "dī",
+          "syllable": "di1",
+          "examples": ["低头", "高低", "低下", "低矮"]
+        }
+      ]
+    },
+    "故": {
+      "default": "gù",
+      "readings": [
+        {
+          "pinyin": "gù",
+          "syllable": "gu4",
+          "examples": ["故乡", "故事", "故人", "故国"]
+        }
+      ]
+    },
+    "乡": {
+      "default": "xiāng",
+      "readings": [
+        {
+          "pinyin": "xiāng",
+          "syllable": "xiang1",
+          "examples": ["故乡", "思乡", "家乡", "乡村"]
+        }
+      ]
+    },
+    "知": {
+      "default": "zhī",
+      "readings": [
+        {
+          "pinyin": "zhī",
+          "syllable": "zhi1",
+          "examples": ["知音", "知道", "知觉", "未知"]
+        },
+        {
+          "pinyin": "zhì",
+          "syllable": "zhi4",
+          "examples": ["知县", "知府", "知州"]
+        }
+      ]
+    },
+    "绿": {
+      "default": "lǜ",
+      "readings": [
+        {
+          "pinyin": "lǜ",
+          "syllable": "lv4",
+          "examples": ["绿色", "绿叶", "绿草", "绿树"]
+        },
+        {
+          "pinyin": "lù",
+          "syllable": "lu4",
+          "examples": ["绿林"]
+        }
+      ]
+    },
+    "入": {
+      "default": "rù",
+      "readings": [
+        {
+          "pinyin": "rù",
+          "syllable": "ru4",
+          "examples": ["进入", "入口", "出入", "深入"]
+        }
+      ]
+    },
+    "深": {
+      "default": "shēn",
+      "readings": [
+        {
+          "pinyin": "shēn",
+          "syllable": "shen1",
+          "examples": ["深���", "深入", "深情", "深浅"]
+        }
+      ]
+    }
+  }
+}

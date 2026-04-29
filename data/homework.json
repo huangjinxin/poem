@@ -1,0 +1,42 @@
+[
+  {
+    "id": "hw001",
+    "subject": "数学",
+    "title": "练习册第15页",
+    "description": "P15全部题目",
+    "dueDate": "2026-04-17",
+    "priority": "high",
+    "completed": false,
+    "createdAt": "2026-04-16T08:00:00Z"
+  },
+  {
+    "id": "hw002",
+    "subject": "语文",
+    "title": "生字抄写",
+    "description": "第20课的生字每个写3遍",
+    "dueDate": "2026-04-17",
+    "priority": "medium",
+    "completed": false,
+    "createdAt": "2026-04-16T09:00:00Z"
+  },
+  {
+    "id": "hw003",
+    "subject": "英语",
+    "title": "背单词",
+    "description": "Unit 3的10个单词",
+    "dueDate": "2026-04-18",
+    "priority": "low",
+    "completed": false,
+    "createdAt": "2026-04-15T14:00:00Z"
+  },
+  {
+    "id": "hw004",
+    "subject": "科学",
+    "title": "观察日记",
+    "description": "观察家里植物的生长",
+    "dueDate": "2026-04-20",
+    "priority": "low",
+    "completed": true,
+    "createdAt": "2026-04-10T10:00:00Z"
+  }
+]

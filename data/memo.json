@@ -1,0 +1,20 @@
+[
+  {
+    "id": "memo001",
+    "content": "今天要记住带数学作业本",
+    "createdAt": "2026-04-16T08:30:00Z",
+    "isPinned": true
+  },
+  {
+    "id": "memo002",
+    "content": "明天有美术课，记得带彩笔",
+    "createdAt": "2026-04-16T09:15:00Z",
+    "isPinned": false
+  },
+  {
+    "id": "memo003",
+    "content": "下周五要交阅读笔记",
+    "createdAt": "2026-04-15T14:20:00Z",
+    "isPinned": false
+  }
+]

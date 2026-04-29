@@ -1,0 +1,29 @@
+[
+  {
+    "id": "reminder001",
+    "title": "起床闹钟",
+    "description": "早上7点起床123",
+    "dueDate": "2026-04-17T07:00:00",
+    "repeat": "daily",
+    "completed": false,
+    "createdAt": "2026-04-01T20:00:00Z"
+  },
+  {
+    "id": "reminder002",
+    "title": "看电视时间",
+    "description": "只能看半小时",
+    "dueDate": "2026-04-17T18:30:00",
+    "repeat": "none",
+    "completed": true,
+    "createdAt": "2026-04-15T10:00:00Z"
+  },
+  {
+    "id": "reminder003",
+    "title": "睡觉时间",
+    "description": "晚上9点上床睡觉",
+    "dueDate": "2026-04-17T21:00:00",
+    "repeat": "daily",
+    "completed": false,
+    "createdAt": "2026-04-01T20:00:00Z"
+  }
+]

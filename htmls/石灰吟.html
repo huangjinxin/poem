@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0" />
+    <title>石灰吟 - 于谦</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      body { min-height: 100vh; min-width: 320px; background: linear-gradient(135deg, #f5f0e6 0%, #e8dcc8 50%, #d4c4a8 100%); font-family: 'KaiTi', '楷体', 'STKaiti', 'SimSun', serif; padding: 20px; -webkit-user-select: none; user-select: none; }
+      .controls { position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; gap: 15px; padding: 15px; background: rgba(255, 255, 255, 0.98); border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); }
+      .btn { padding: 14px 28px; font-size: 17px; font-family: inherit; border: 2px solid #2c5aa0; background: #fff; color: #2c5aa0; border-radius: 10px; cursor: pointer; transition: all 0.2s; min-width: 90px; font-weight: bold; }
+      .btn:hover { background: #2c5aa0; color: #fff; }
+      .btn:active { transform: scale(0.95); }
+      .btn.reading { background: #e74c3c; border-color: #e74c3c; color: #fff; animation: pulse 1s infinite; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+      .selection-info { text-align: center; color: #555; font-size: 15px; margin-bottom: 15px; padding: 12px; background: rgba(255, 255, 255, 0.9); border-radius: 10px; min-height: 45px; }
+      .duoyinzi-info { text-align: center; color: #e74c3c; font-size: 16px; margin-bottom: 15px; padding: 12px; background: rgba(253, 237, 236, 0.95); border-radius: 10px; border: 2px dashed #e74c3c; font-weight: bold; font-family: 'Microsoft YaHei', sans-serif; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.1); }
+      .selection-count { background: #e74c3c; color: #fff; padding: 2px 10px; border-radius: 12px; margin-left: 8px; font-size: 14px; }
+      .content { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 15px; padding: 40px 30px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12); }
+      .title-area { text-align: center; margin-bottom: 40px; padding-bottom: 25px; border-bottom: 3px solid #d4af37; }
+      .title { font-size: 38px; color: #222; margin-bottom: 12px; letter-spacing: 6px; }
+      .author { font-size: 19px; color: #666; }
+      .poem-section { margin: 35px 0; padding: 25px 0; }
+      .poem-line { display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap; margin-bottom: 22px; line-height: 2.2; }
+      .word-container { display: inline-flex; flex-direction: column; align-items: center; margin: 0 4px; padding: 6px 4px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; min-width: 36px; }
+      .word-container:hover { background: rgba(212, 175, 55, 0.15); }
+      .word-container.selected { background: #e74c3c !important; color: #fff !important; box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5); transform: scale(1.1); z-index: 10; }
+      .word-container.selected .hanzi { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+      .word-container.selected .pinyin { color: rgba(255, 255, 255, 0.9) !important; }
+      .pinyin { font-size: 13px; color: #d4af37; height: 20px; line-height: 20px; font-family: 'Microsoft YaHei', Arial, sans-serif; }
+      .hanzi { font-size: 30px; color: #333; line-height: 1.4; font-weight: 500; }
+      .duoyinzi { color: #e74c3c; font-weight: bold; }
+      .punctuation { font-size: 28px; color: #555; line-height: 1; margin: 0 4px; padding-bottom: 12px; }
+      .yiwen-section { margin-top: 45px; padding-top: 25px; border-top: 2px dashed #d4c4a8; }
+      .yiwen-title { font-size: 22px; color: #8b4513; margin-bottom: 18px; text-align: center; font-weight: bold; cursor: pointer; }
+      .yiwen-toolbar { text-align: right; margin-bottom: 10px; }
+      .yiwen-toolbar .btn-small { padding: 4px 12px; font-size: 13px; background: #4a90d9; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+      .yiwen-toolbar .btn-small:hover { background: #357abd; }
+      .yiwen-content { font-size: 19px; line-height: 2.2; color: #444; text-indent: 2em; display: flex; flex-wrap: wrap; align-items: flex-end; }
+      .copyright-footer { position: fixed; bottom: 0; left: 0; right: 0; text-align: center; padding: 12px 20px; background: linear-gradient(to top, rgba(212, 175, 55, 0.15), transparent); color: #8b4513; font-size: 13px; letter-spacing: 3px; border-top: 1px solid rgba(212, 175, 55, 0.3); z-index: 50; font-weight: 500; }
+      @media (max-width: 600px) { body { padding: 10px; } .content { padding: 20px 12px; min-width: 280px; } .title { font-size: 26px; letter-spacing: 3px; } .author { font-size: 16px; } .hanzi { font-size: 20px; } .pinyin { font-size: 10px; } .word-container { min-width: 26px; margin: 0 1px; padding: 4px 2px; } .punctuation { font-size: 18px; margin: 0 2px; padding-bottom: 8px; } .poem-line { margin-bottom: 18px; } .btn { padding: 8px 10px; font-size: 13px; min-width: 60px; flex: 1; max-width: 90px; } .controls { gap: 6px; padding: 10px 8px; flex-wrap: wrap; } .yiwen-content { font-size: 16px; } .yiwen-title { font-size: 18px; } .yiwen-toolbar .btn-small { padding: 3px 10px; font-size: 12px; } .selection-info, .duoyinzi-info { font-size: 13px; padding: 10px; } }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <button class="btn" id="readBtn" onclick="readText()">朗读</button>
+      <button class="btn" id="stopBtn" onclick="stopReading()">停止</button>
+      <button class="btn" id="pointReadBtn" onclick="pointRead()">点读</button>
+      <button class="btn" id="clearBtn" onclick="clearSelection()">清空</button>
+    </div>
+    <div class="duoyinzi-info" id="duoyinziInfo" style="display:none;"></div>
+    <div class="selection-info" id="selectionInfo">点击文字可选中，再次点击取消选中，可多选不连续文字<span class="selection-count" id="selectionCount" style="display:none">0</span></div>
+    <div class="content">
+      <div class="title-area">
+        <div class="title" id="titleArea">
+          <span class="word-container" data-char="石" data-duoyin="shí|dàn"><span class="pinyin">shí</span><span class="hanzi duoyinzi">石</span></span>
+          <span class="word-container" data-char="灰"><span class="pinyin">huī</span><span class="hanzi">灰</span></span>
+          <span class="word-container" data-char="吟"><span class="pinyin">yín</span><span class="hanzi">吟</span></span>
+        </div>
+        <div class="author" id="authorArea">
+          <span class="word-container" data-char="于"><span class="pinyin">yú</span><span class="hanzi">于</span></span>
+          <span class="word-container" data-char="谦"><span class="pinyin">qiān</span><span class="hanzi">谦</span></span>
+          <span class="word-container" data-char="明"><span class="pinyin">míng</span><span class="hanzi">明</span></span>
+          <span class="word-container" data-char="代"><span class="pinyin">dài</span><span class="hanzi">代</span></span>
+        </div>
+      </div>
+      <div class="poem-section">
+        <div class="poem-line">
+          <span class="word-container" data-char="千"><span class="pinyin">qiān</span><span class="hanzi">千</span></span>
+          <span class="word-container" data-char="锤"><span class="pinyin">chuí</span><span class="hanzi">锤</span></span>
+          <span class="word-container" data-char="万" data-duoyin="wàn|mò"><span class="pinyin">wàn</span><span class="hanzi duoyinzi">万</span></span>
+          <span class="word-container" data-char="凿" data-duoyin="záo|zuò"><span class="pinyin">záo</span><span class="hanzi duoyinzi">凿</span></span>
+          <span class="word-container" data-char="出"><span class="pinyin">chū</span><span class="hanzi">出</span></span>
+          <span class="word-container" data-char="深"><span class="pinyin">shēn</span><span class="hanzi">深</span></span>
+          <span class="word-container" data-char="山"><span class="pinyin">shān</span><span class="hanzi">山</span></span>
+          <span class="punctuation">，</span>
+        </div>
+        <div class="poem-line">
+          <span class="word-container" data-char="烈"><span class="pinyin">liè</span><span class="hanzi">烈</span></span>
+          <span class="word-container" data-char="火"><span class="pinyin">huǒ</span><span class="hanzi">火</span></span>
+          <span class="word-container" data-char="焚"><span class="pinyin">fén</span><span class="hanzi">焚</span></span>
+          <span class="word-container" data-char="烧"><span class="pinyin">shāo</span><span class="hanzi">烧</span></span>
+          <span class="word-container" data-char="若"><span class="pinyin">ruò</span><span class="hanzi">若</span></span>
+          <span class="word-container" data-char="等"><span class="pinyin">děng</span><span class="hanzi">等</span></span>
+          <span class="word-container" data-char="闲"><span class="pinyin">xián</span><span class="hanzi">闲</span></span>
+          <span class="punctuation">。</span>
+        </div>
+        <div class="poem-line">
+          <span class="word-container" data-char="粉"><span class="pinyin">fěn</span><span class="hanzi">粉</span></span>
+          <span class="word-container" data-char="骨" data-duoyin="gǔ|gū"><span class="pinyin">gǔ</span><span class="hanzi duoyinzi">骨</span></span>
+          <span class="word-container" data-char="碎"><span class="pinyin">suì</span><span class="hanzi">碎</span></span>
+          <span class="word-container" data-char="身"><span class="pinyin">shēn</span><span class="hanzi">身</span></span>
+          <span class="word-container" data-char="浑" data-duoyin="hún|gǔn"><span class="pinyin">hún</span><span class="hanzi duoyinzi">浑</span></span>
+          <span class="word-container" data-char="不" data-duoyin="bù|fǒu"><span class="pinyin">bù</span><span class="hanzi duoyinzi">不</span></span>
+          <span class="word-container" data-char="怕"><span class="pinyin">pà</span><span class="hanzi">怕</span></span>
+          <span class="punctuation">，</span>
+        </div>
+        <div class="poem-line">
+          <span class="word-container" data-char="要" data-duoyin="yào|yāo"><span class="pinyin">yào</span><span class="hanzi duoyinzi">要</span></span>
+          <span class="word-container" data-char="留"><span class="pinyin">liú</span><span class="hanzi">留</span></span>
+          <span class="word-container" data-char="清"><span class="pinyin">qīng</span><span class="hanzi">清</span></span>
+          <span class="word-container" data-char="白"><span class="pinyin">bái</span><span class="hanzi">白</span></span>
+          <span class="word-container" data-char="在"><span class="pinyin">zài</span><span class="hanzi">在</span></span>
+          <span class="word-container" data-char="人"><span class="pinyin">rén</span><span class="hanzi">人</span></span>
+          <span class="word-container" data-char="间" data-duoyin="jiān|jiàn"><span class="pinyin">jiān</span><span class="hanzi duoyinzi">间</span></span>
+          <span class="punctuation">。</span>
+        </div>
+      </div>
+      <div class="yiwen-section">
+        <h3 class="yiwen-title" onclick="toggleYiwen()"><span id="yiwenArrow">▶</span> 译文</h3>
+        <div class="yiwen-content" id="yiwenContent" style="display:none">
+          <div class="yiwen-toolbar"><button class="btn-small" onclick="selectAllYiwen(event)">全选</button></div>
+          石灰石经过千锤万凿才得以从深山里开采出来，它把熊熊烈火的焚烧当作很平常的一件事。即使粉身碎骨也毫不惧怕，只要把高尚气节留在人世间。
+        </div>
+      </div>
+    </div>
+    <div class="copyright-footer">Copyright © 2024 大黄设计制作</div>
+    <script>
+      let selectedChars = [];
+      let speechSynthesis = window.speechSynthesis;
+      let currentUtterance = null;
+      let yiwenExpanded = false;
+      document.addEventListener('DOMContentLoaded', function () { initWordContainers(); });
+      function initWordContainers() {
+        document.querySelectorAll('.word-container').forEach(function (container) {
+          container.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); toggleSelection(this); });
+          container.addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); toggleSelection(this); });
+        });
+        initPointRead();
+      }
+      function toggleSelection(container) {
+        const char = container.getAttribute('data-char');
+        const duoyinData = container.getAttribute('data-duoyin');
+        const duoyinInfoEl = document.getElementById('duoyinziInfo');
+        if (container.classList.contains('selected')) {
+          container.classList.remove('selected');
+          selectedChars = selectedChars.filter((c) => c !== char);
+          if (duoyinData && duoyinInfoEl.innerHTML.indexOf('[' + char + ']') !== -1) { duoyinInfoEl.style.display = 'none'; }
+        } else {
+          container.classList.add('selected');
+          selectedChars.push(char);
+          if (duoyinData) { duoyinInfoEl.innerHTML = '多音字 [' + char + ']：' + duoyinData.replace(/\|/g, '、'); duoyinInfoEl.style.display = 'block'; }
+          else { duoyinInfoEl.style.display = 'none'; }
+        }
+        updateSelectionInfo();
+      }
+      function updateSelectionInfo() {
+        const info = document.getElementById('selectionInfo');
+        if (selectedChars.length === 0) { info.innerHTML = '点击文字可选中，再次点击取消选中，可多选不连续文字<span class="selection-count" style="display:none">0</span>'; }
+        else { info.innerHTML = '已选: "' + selectedChars.join('') + '" <span class="selection-count">' + selectedChars.length + '字</span>'; }
+      }
+      function clearSelection() { selectedChars = []; document.querySelectorAll('.word-container.selected').forEach(function (el) { el.classList.remove('selected'); }); document.getElementById('duoyinziInfo').style.display = 'none'; updateSelectionInfo(); }
+      function readText() {
+        stopReading();
+        let text = selectedChars.length > 0 ? selectedChars.join('') : '千锤万凿出深山，烈火焚烧若等闲。粉骨碎身浑不怕，要留清白在人间。';
+        if (text) {
+          currentUtterance = new SpeechSynthesisUtterance(text);
+          currentUtterance.lang = 'zh-CN';
+          currentUtterance.rate = 0.8;
+          var voices = speechSynthesis.getVoices();
+          for (var i = 0; i < voices.length; i++) { if (voices[i].lang.indexOf('zh') !== -1 || voices[i].lang.indexOf('cmn') !== -1) { currentUtterance.voice = voices[i]; break; } }
+          currentUtterance.onstart = function () { document.getElementById('readBtn').classList.add('reading'); document.getElementById('readBtn').textContent = '朗读中...'; };
+          currentUtterance.onend = currentUtterance.onerror = function () { document.getElementById('readBtn').classList.remove('reading'); document.getElementById('readBtn').textContent = '朗读'; };
+          speechSynthesis.speak(currentUtterance);
+        }
+      }
+      function stopReading() { speechSynthesis.cancel(); document.getElementById('readBtn').classList.remove('reading'); document.getElementById('readBtn').textContent = '朗读'; }
+      var allWordContainers = [];
+      function initPointRead() { allWordContainers = []; document.querySelectorAll('#titleArea .word-container, #authorArea .word-container, .poem-section .word-container').forEach(function (c) { allWordContainers.push(c); }); }
+      function pointRead() {
+        if (allWordContainers.length === 0) initPointRead();
+        var currentSelected = document.querySelector('#titleArea .word-container.selected, #authorArea .word-container.selected, .poem-section .word-container.selected');
+        if (!currentSelected && allWordContainers.length > 0) {
+          allWordContainers[0].classList.add('selected');
+          selectedChars = [allWordContainers[0].getAttribute('data-char')];
+          updateSelectionInfo();
+          currentSelected = allWordContainers[0];
+          var duoyinData = currentSelected.getAttribute('data-duoyin');
+          document.getElementById('duoyinziInfo').style.display = duoyinData ? 'block' : 'none';
+          if (duoyinData) document.getElementById('duoyinziInfo').innerHTML = '多音字 [' + selectedChars[0] + ']：' + duoyinData.replace(/\|/g, '、');
+        }
+        if (currentSelected) {
+          var currentIndex = allWordContainers.indexOf(currentSelected);
+          speechSynthesis.cancel();
+          var char = currentSelected.getAttribute('data-char');
+          var utterance = new SpeechSynthesisUtterance(char);
+          utterance.lang = 'zh-CN';
+          utterance.rate = 0.6;
+          utterance.onend = function () {
+            currentSelected.classList.remove('selected');
+            var nextIndex = (currentIndex + 1) % allWordContainers.length;
+            var nextContainer = allWordContainers[nextIndex];
+            nextContainer.classList.add('selected');
+            selectedChars = [nextContainer.getAttribute('data-char')];
+            updateSelectionInfo();
+            var nextDuoyin = nextContainer.getAttribute('data-duoyin');
+            var infoEl = document.getElementById('duoyinziInfo');
+            if (nextDuoyin) { infoEl.innerHTML = '多音字 [' + selectedChars[0] + ']：' + nextDuoyin.replace(/\|/g, '、'); infoEl.style.display = 'block'; }
+            else { infoEl.style.display = 'none'; }
+          };
+          speechSynthesis.speak(utterance);
+        }
+      }
+      function toggleYiwen() { var content = document.getElementById('yiwenContent'); var arrow = document.getElementById('yiwenArrow'); yiwenExpanded = !yiwenExpanded; content.style.display = yiwenExpanded ? 'flex' : 'none'; arrow.textContent = yiwenExpanded ? '▼' : '▶'; }
+      function selectAllYiwen(e) { if (e) e.stopPropagation(); clearSelection(); var content = document.getElementById('yiwenContent'); if (!yiwenExpanded) { content.style.display = 'flex'; document.getElementById('yiwenArrow').textContent = '▼'; yiwenExpanded = true; } }
+    </script>
+  </body>
+</html>

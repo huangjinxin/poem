@@ -1,0 +1,324 @@
+# 古诗文多音字数据库
+# 格式: 字: 拼音1 拼音2 拼音3
+# 来源: pinyin-pro + 古诗文常用字
+
+# ============== 基础多音字 ==============
+
+石: shí dàn
+灰: huī
+吟: yín
+锤: chuí
+凿: záo zuò
+深: shēn
+山: shān
+烈: liè
+火: huǒ
+焚: fén
+烧: shāo
+若: ruò rě
+闲: xián
+粉: fěn
+骨: gǔ gū
+碎: suì
+身: shēn
+浑: hún gǔn
+怕: pà
+要: yào yāo
+留: liú
+清: qīng
+白: bái
+在: zài
+人: rén
+间: jiān jiàn
+床: chuáng
+前: qián
+明: míng
+月: yuè
+疑: yí
+霜: shuāng
+举: jǔ
+头: tóu
+望: wàng
+低: dī
+故: gù
+乡: xiāng
+知: zhī zhì
+绿: lǜ lù
+入: rù
+春: chūn
+晓: xiǎo
+夜: yè
+思: sī sāi
+静: jìng
+唐: táng
+宋: sòng
+元: yuán
+清: qīng
+诗: shī
+词: cí
+曲: qū qǔ
+书: shū
+读: dú dòu
+写: xiě
+记: jì
+语: yǔ yù
+文: wén
+音: yīn
+画: huà
+琴: qín
+棋: qí
+酒: jiǔ
+花: huā
+草: cǎo
+木: mù
+树: shù
+林: lín
+风: fēng fěng
+雨: yǔ yù
+雪: xuě
+云: yún
+烟: yān
+雾: wù
+河: hé
+江: jiāng
+湖: hú
+海: hǎi
+泉: quán
+溪: xī
+土: tǔ
+金: jīn
+银: yín
+玉: yù
+珠: zhū
+心: xīn
+情: qíng
+意: yì
+念: niàn
+梦: mèng
+魂: hún
+泪: lèi
+声: shēng
+色: sè shǎi
+光: guāng
+影: yǐng
+窗: chuāng
+门: mén
+楼: lóu
+房: fáng
+屋: wū
+桌: zhuō
+椅: yǐ
+茶: chá
+梅: méi
+兰: lán
+竹: zhú
+菊: jú
+松: sōng
+柳: liǔ
+桃: táo
+杏: xìng
+鸟: niǎo
+鱼: yú
+虫: chóng
+
+# ============== 常用多音字 ==============
+
+不: bù fǒu
+为: wèi wéi
+发: fā fà
+会: huì kuài
+经: jīng jìng
+上: shàng shǎng
+地: dì de
+这: zhè
+出: chū
+行: xíng háng hàng héng
+作: zuò zuō
+生: shēng
+家: jiā jia
+以: yǐ
+成: chéng
+到: dào
+日: rì
+民: mín
+来: lái
+我: wǒ
+部: bù
+对: duì
+进: jìn
+多: duō
+建: jiàn
+他: tā
+公: gōng
+开: kāi
+场: chǎng cháng
+时: shí
+���: xiàn
+本: běn
+月: yuè
+定: dìng
+加: jiā
+动: dòng
+合: hé gě
+重: zhòng chóng
+分: fēn fèn
+力: lì
+自: zì
+外: wài
+能: néng nài
+等: děng dēng
+体: tǐ tī
+万: wàn mò
+过: guò guo
+前: qián
+农: nóng
+得: dé děi de
+与: yǔ yù
+说: shuō shuì
+员: yuán yùn
+务: wù
+学: xué
+报: bào
+政: zhèng
+济: jì jǐ
+用: yòng
+同: tóng tòng
+于: yú
+法: fǎ
+高: gāo
+长: cháng zhǎng
+调: tiáo diào zhōu
+见: jiàn xiàn
+传: chuán zhuàn
+解: jiě jiè xiè
+质: zhì
+几: jǐ jī
+看: kàn kān
+没: méi mò
+服: fú fù
+只: zhī zhǐ
+被: bèi pī
+少: shǎo shào
+数: shù shǔ shuò
+单: dān shàn chán
+还: hái huán
+教: jiào jiāo
+落: luò là lào
+应: yìng yīng
+使: shǐ
+根: gēn
+据: jù jū
+料: liào
+感: gǎn
+快: kuài
+李: lǐ
+参: cān shēn cēn
+干: gān gàn
+都: dōu dū
+着: zhe zhuó zháo
+把: bǎ bà
+角: jiǎo jué
+塞: sāi sài sè
+乐: lè yuè
+空: kōng kòng
+弹: tán dàn
+丧: sàng sāng
+累: lèi léi lěi
+校: xiào jiào
+涨: zhǎng zhàng
+血: xuè xiě
+禁: jìn jīn
+亲: qīn qìng
+似: sì shì
+曾: céng zēng
+宁: níng nìng
+相: xiāng xiàng
+横: héng hèng
+担: dān dàn
+朝: cháo zhāo
+燕: yàn yān
+省: shěng xǐng
+将: jiāng jiàng qiāng
+称: chēng chèn
+任: rèn rén
+尽: jìn jǐn
+冠: guān guàn
+漂: piāo piào piǎo
+坊: fāng fáng
+扁: biǎn piān
+杆: gān gǎn
+切: qiē qiè
+散: sàn sǎn
+便: biàn pián
+缝: féng fèng
+难: nán nàn nuó
+脏: zāng zàng
+识: shí zhì
+饮: yǐn yìn
+扎: zhā zā zhá
+剥: bō bāo
+叉: chā chá
+颤: chàn zhàn
+处: chù chǔ
+叨: dāo dáo
+俩: liǎ
+撩: liāo liáo
+燎: liáo liǎo
+令: lìng líng
+笼: lóng lǒng
+蒙: mēng méng měng
+秘: mì bì
+模: mó mú
+娜: nà nuó
+呢: ne ní
+迫: pò pǎi
+胖: pàng pán
+片: piàn piān
+奇: qí jī
+悄: qiāo qiǎo
+翘: qiào qiáo
+曲: qū qǔ
+伺: cì sì
+踏: tā tà
+尾: wěi yǐ
+细: xì
+兴: xīng xìng
+旋: xuán xuàn
+咽: yān yàn yè
+载: zǎi zài
+择: zé zhái
+震: zhèn
+正: zhèng zhēng
+猪: zhū
+转: zhuǎn zhuàn
+壮: zhuàng
+钻: zuān zuàn
+了: le liǎo
+假: jiǎ jià
+差: chā chà chāi cī
+否: fǒu p��
+了: le liǎo
+
+# ============== 古诗文高频字 ==============
+
+千: qiān
+万: wàn mò
+锤: chuí
+凿: záo zuò
+出: chū
+烈: liè
+火: huǒ
+焚: fén
+烧: shāo
+若: ruò
+等: děng
+闲: xián
+粉: fěn
+骨: gǔ gū
+碎: suì
+身: shēn
+浑: hún gǔn
+不: bù
+怕: pà
+留: liú
+白: bái

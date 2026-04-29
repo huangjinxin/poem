@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的主页 - 记录学习和生活</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="header-left">
+      <button class="menu-toggle" id="menuToggle" aria-label="切换菜单">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="logo">
+        <span class="logo-icon">🏠</span>
+        <span class="logo-text">大黄的小窝</span>
+      </h1>
+    </div>
+    <div class="header-right">
+      <button class="fullscreen-btn" id="fullscreenBtn" title="全屏">⛶</button>
+      <span class="date-display" id="currentDate"></span>
+      <div class="clock-container">
+        <div class="clock-time" id="clockTime"></div>
+        <svg class="clock-svg" id="clockSvg" viewBox="0 0 100 100">
+          <!-- 时钟表盘 -->
+          <circle cx="50" cy="50" r="48" fill="none" stroke="var(--divider)" stroke-width="1"/>
+          <!-- 刻度 -->
+          <g class="clock-marks">
+            ${Array.from({length: 12}, (_, i) => {
+              const angle = (i * 30 - 90) * Math.PI / 180;
+              const x1 = 50 + 40 * Math.cos(angle);
+              const y1 = 50 + 40 * Math.sin(angle);
+              const x2 = 50 + 44 * Math.cos(angle);
+              const y2 = 50 + 44 * Math.sin(angle);
+              return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"/>`;
+            }).join('')}
+          </g>
+          <!-- 时针 -->
+          <line class="clock-hour" id="clockHour" x1="50" y1="50" x2="50" y2="30" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/>
+          <!-- 分针 -->
+          <line class="clock-minute" id="clockMinute" x1="50" y1="50" x2="50" y2="22" stroke="var(--accent-blue)" stroke-width="2" stroke-linecap="round"/>
+          <!-- 秒针 -->
+          <line class="clock-second" id="clockSecond" x1="50" y1="55" x2="50" y2="18" stroke="var(--accent-red)" stroke-width="1" stroke-linecap="round"/>
+          <!-- 中心点 -->
+          <circle cx="50" cy="50" r="3" fill="var(--text-primary)"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- 侧边导航 -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-module="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">主页</span>
+        </a>
+        <a href="#" class="nav-item" data-module="memo">
+          <span class="nav-icon">📝</span>
+          <span class="nav-text">备忘录</span>
+        </a>
+        <a href="#" class="nav-item" data-module="notes">
+          <span class="nav-icon">📒</span>
+          <span class="nav-text">记事本</span>
+        </a>
+        <a href="#" class="nav-item" data-module="reminders">
+          <span class="nav-icon">⏰</span>
+          <span class="nav-text">提醒事项</span>
+        </a>
+        <a href="#" class="nav-item" data-module="homework">
+          <span class="nav-icon">📚</span>
+          <span class="nav-text">作业记录</span>
+        </a>
+        <a href="#" class="nav-item" data-module="diary">
+          <span class="nav-icon">📔</span>
+          <span class="nav-text">日记</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content" id="mainContent">
+      <!-- 动态加载模块内容 -->
+    </main>
+  </div>
+
+  <!-- 通用模态框 -->
+  <div class="modal" id="modal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content" id="modalContent">
+      <!-- 动态内容 -->
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/modules/memo.js"></script>
+  <script src="js/modules/notes.js"></script>
+  <script src="js/modules/reminders.js"></script>
+  <script src="js/modules/homework.js"></script>
+  <script src="js/modules/diary.js"></script>
+</body>
+</html>
