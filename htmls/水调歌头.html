@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0"
+    />
+    <title>水调歌头·明月几时有 - 苏轼</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        min-height: 100vh;
+        min-width: 320px;
+        background: linear-gradient(135deg, #f5f0e6 0%, #e8dcc8 50%, #d4c4a8 100%);
+        font-family: 'KaiTi', '楷体', 'STKaiti', 'SimSun', serif;
+        padding: 20px;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .controls {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      }
+      .btn {
+        padding: 14px 28px;
+        font-size: 17px;
+        font-family: inherit;
+        border: 2px solid #2c5aa0;
+        background: #fff;
+        color: #2c5aa0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-width: 90px;
+        font-weight: bold;
+      }
+      .btn:hover {
+        background: #2c5aa0;
+        color: #fff;
+      }
+      .btn:active {
+        transform: scale(0.95);
+      }
+      .btn.reading {
+        background: #e74c3c;
+        border-color: #e74c3c;
+        color: #fff;
+        animation: pulse 1s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .selection-info {
+        position: sticky;
+        top: 90px;
+        z-index: 90;
+        text-align: center;
+        color: #555;
+        font-size: 15px;
+        margin-bottom: 15px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 10px;
+        min-height: 45px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .duoyinzi-info {
+        position: sticky;
+        top: 150px;
+        z-index: 90;
+        text-align: center;
+        color: #e74c3c;
+        font-size: 16px;
+        margin-bottom: 15px;
+        padding: 12px;
+        background: rgba(253, 237, 236, 0.98);
+        border-radius: 10px;
+        border: 2px dashed #e74c3c;
+        font-weight: bold;
+        font-family: 'Microsoft YaHei', sans-serif;
+        box-shadow: 0 4px 10px rgba(231, 76, 60, 0.1);
+      }
+      .selection-count {
+        background: #e74c3c;
+        color: #fff;
+        padding: 2px 10px;
+        border-radius: 12px;
+        margin-left: 8px;
+        font-size: 14px;
+      }
+      .content {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 15px;
+        padding: 40px 30px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+      }
+      .title-area {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 25px;
+        border-bottom: 3px solid #d4af37;
+      }
+      .title {
+        font-size: 38px;
+        color: #222;
+        margin-bottom: 12px;
+        letter-spacing: 6px;
+      }
+      .author {
+        font-size: 19px;
+        color: #666;
+      }
+      .preface {
+        text-align: center;
+        font-size: 17px;
+        color: #666;
+        margin-bottom: 35px;
+        padding: 15px 20px;
+        background: #f9f6ef;
+        border-radius: 10px;
+        line-height: 2;
+        border-left: 4px solid #d4af37;
+      }
+      .poem-section {
+        margin: 35px 0;
+        padding: 25px 0;
+      }
+      .stanza-label {
+        text-align: center;
+        font-size: 15px;
+        color: #999;
+        margin-bottom: 18px;
+        letter-spacing: 4px;
+        font-family: 'Microsoft YaHei', sans-serif;
+      }
+      .poem-line {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+        line-height: 2.2;
+      }
+      .word-container {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 4px;
+        padding: 6px 4px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        min-width: 36px;
+      }
+      .word-container:hover {
+        background: rgba(212, 175, 55, 0.15);
+      }
+      .word-container.selected {
+        background: #e74c3c !important;
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5);
+        transform: scale(1.1);
+        z-index: 10;
+      }
+      .word-container.selected .hanzi {
+        color: #fff !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+      .word-container.selected .pinyin {
+        color: rgba(255, 255, 255, 0.9) !important;
+      }
+      .pinyin {
+        font-size: 13px;
+        color: #d4af37;
+        height: 20px;
+        line-height: 20px;
+        font-family: 'Microsoft YaHei', Arial, sans-serif;
+      }
+      .hanzi {
+        font-size: 30px;
+        color: #333;
+        line-height: 1.4;
+        font-weight: 500;
+      }
+      .duoyinzi {
+        color: #e74c3c;
+        font-weight: bold;
+      }
+      .punctuation {
+        font-size: 28px;
+        color: #555;
+        line-height: 1;
+        margin: 0 4px;
+        padding-bottom: 12px;
+      }
+      .annotations-section {
+        margin-top: 45px;
+        padding-top: 25px;
+        border-top: 2px dashed #d4c4a8;
+      }
+      .annotations-title {
+        font-size: 22px;
+        color: #8b4513;
+        margin-bottom: 18px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .annotation-item {
+        margin-bottom: 12px;
+        padding: 8px 12px;
+        background: #faf8f4;
+        border-radius: 6px;
+        border-left: 3px solid #d4af37;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+      .annotation-term {
+        font-weight: bold;
+        color: #2c5aa0;
+      }
+      .annotation-term::after {
+        content: "：";
+        font-weight: normal;
+      }
+      .yiwen-section {
+        margin-top: 45px;
+        padding-top: 25px;
+        border-top: 2px dashed #d4c4a8;
+      }
+      .yiwen-title {
+        font-size: 22px;
+        color: #8b4513;
+        margin-bottom: 18px;
+        text-align: center;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .yiwen-toolbar {
+        text-align: right;
+        margin-bottom: 10px;
+      }
+      .yiwen-toolbar .btn-small {
+        padding: 4px 12px;
+        font-size: 13px;
+        background: #4a90d9;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .yiwen-toolbar .btn-small:hover {
+        background: #357abd;
+      }
+      .yiwen-content {
+        font-size: 19px;
+        line-height: 2.2;
+        color: #444;
+        text-indent: 2em;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .copyright-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        padding: 12px 20px;
+        background: linear-gradient(to top, rgba(212, 175, 55, 0.15), transparent);
+        color: #8b4513;
+        font-size: 13px;
+        letter-spacing: 3px;
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        z-index: 50;
+        font-weight: 500;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+        .content {
+          padding: 20px 12px;
+          min-width: 280px;
+        }
+        .title {
+          font-size: 26px;
+          letter-spacing: 3px;
+        }
+        .author {
+          font-size: 16px;
+        }
+        .preface {
+          font-size: 14px;
+          padding: 10px 14px;
+        }
+        .hanzi {
+          font-size: 20px;
+        }
+        .pinyin {
+          font-size: 10px;
+        }
+        .word-container {
+          min-width: 26px;
+          margin: 0 1px;
+          padding: 4px 2px;
+        }
+        .punctuation {
+          font-size: 18px;
+          margin: 0 2px;
+          padding-bottom: 8px;
+        }
+        .poem-line {
+          margin-bottom: 18px;
+        }
+        .btn {
+          padding: 8px 10px;
+          font-size: 13px;
+          min-width: 60px;
+          flex: 1;
+          max-width: 90px;
+        }
+        .controls {
+          gap: 6px;
+          padding: 10px 8px;
+          flex-wrap: wrap;
+        }
+        .yiwen-content {
+          font-size: 16px;
+        }
+        .yiwen-title {
+          font-size: 18px;
+        }
+        .yiwen-toolbar .btn-small {
+          padding: 3px 10px;
+          font-size: 12px;
+        }
+        .selection-info, .duoyinzi-info {
+          font-size: 13px;
+          padding: 10px;
+        }
+        .annotation-item {
+          font-size: 14px;
+          padding: 6px 10px;
+        }
+      }
+      @media (max-width: 360px) {
+        .title {
+          font-size: 22px;
+        }
+        .hanzi {
+          font-size: 18px;
+        }
+        .word-container {
+          min-width: 22px;
+        }
+        .btn {
+          padding: 8px 10px;
+          font-size: 13px;
+          min-width: 60px;
+        }
+        .yiwen-toolbar .btn-small {
+          padding: 2px 8px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <button class="btn" id="readBtn" onclick="readText()">朗读</button>
+      <button class="btn" id="stopBtn" onclick="stopReading()">停止</button>
+      <button class="btn" id="pointReadBtn" onclick="pointRead()">点读</button>
+      <button class="btn" id="clearBtn" onclick="clearSelection()">清空</button>
+    </div>
+
+    <div class="duoyinzi-info" id="duoyinziInfo" style="display:none;"></div>
+
+    <div class="selection-info" id="selectionInfo">
+      点击文字可选中，再次点击取消选中，可多选不连续文字
+      <span class="selection-count" id="selectionCount" style="display:none">0</span>
+    </div>
+
+    <div class="content">
+      <div class="title-area">
+        <div class="title" id="titleArea">
+          <span class="word-container" data-char="水">
+            <span class="pinyin">shuǐ</span>
+            <span class="hanzi">水</span>
+          </span>
+          <span class="word-container" data-char="调" data-duoyin="diào(曲调,声调) | tiáo(调整,调节) | zhōu">
+            <span class="pinyin">diào</span>
+            <span class="hanzi duoyinzi">调</span>
+          </span>
+          <span class="word-container" data-char="歌">
+            <span class="pinyin">gē</span>
+            <span class="hanzi">歌</span>
+          </span>
+          <span class="word-container" data-char="头">
+            <span class="pinyin">tóu</span>
+            <span class="hanzi">头</span>
+          </span>
+        </div>
+        <div class="author" id="authorArea">
+          <span class="word-container" data-char="宋">
+            <span class="pinyin">sòng</span>
+            <span class="hanzi">宋</span>
+          </span>
+          <span class="punctuation">·</span>
+          <span class="word-container" data-char="苏">
+            <span class="pinyin">sū</span>
+            <span class="hanzi">苏</span>
+          </span>
+          <span class="word-container" data-char="轼">
+            <span class="pinyin">shì</span>
+            <span class="hanzi">轼</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="preface" id="prefaceArea">
+        <span class="word-container" data-char="丙">
+          <span class="pinyin">bǐng</span>
+          <span class="hanzi">丙</span>
+        </span>
+        <span class="word-container" data-char="辰">
+          <span class="pinyin">chén</span>
+          <span class="hanzi">辰</span>
+        </span>
+        <span class="word-container" data-char="中">
+          <span class="pinyin">zhōng</span>
+          <span class="hanzi">中</span>
+        </span>
+        <span class="word-container" data-char="秋">
+          <span class="pinyin">qiū</span>
+          <span class="hanzi">秋</span>
+        </span>
+        <span class="punctuation">，</span>
+        <span class="word-container" data-char="欢">
+          <span class="pinyin">huān</span>
+          <span class="hanzi">欢</span>
+        </span>
+        <span class="word-container" data-char="饮" data-duoyin="yǐn(饮食,畅饮) | yìn(饮马)">
+          <span class="pinyin">yǐn</span>
+          <span class="hanzi duoyinzi">饮</span>
+        </span>
+        <span class="word-container" data-char="达">
+          <span class="pinyin">dá</span>
+          <span class="hanzi">达</span>
+        </span>
+        <span class="word-container" data-char="旦">
+          <span class="pinyin">dàn</span>
+          <span class="hanzi">旦</span>
+        </span>
+        <span class="punctuation">，</span>
+        <span class="word-container" data-char="大">
+          <span class="pinyin">dà</span>
+          <span class="hanzi">大</span>
+        </span>
+        <span class="word-container" data-char="醉">
+          <span class="pinyin">zuì</span>
+          <span class="hanzi">醉</span>
+        </span>
+        <span class="punctuation">，</span>
+        <span class="word-container" data-char="作" data-duoyin="zuò(作文,创作) | zuō(作坊)">
+          <span class="pinyin">zuò</span>
+          <span class="hanzi duoyinzi">作</span>
+        </span>
+        <span class="word-container" data-char="此">
+          <span class="pinyin">cǐ</span>
+          <span class="hanzi">此</span>
+        </span>
+        <span class="word-container" data-char="篇">
+          <span class="pinyin">piān</span>
+          <span class="hanzi">篇</span>
+        </span>
+        <span class="punctuation">，</span>
+        <span class="word-container" data-char="兼">
+          <span class="pinyin">jiān</span>
+          <span class="hanzi">兼</span>
+        </span>
+        <span class="word-container" data-char="怀">
+          <span class="pinyin">huái</span>
+          <span class="hanzi">怀</span>
+        </span>
+        <span class="word-container" data-char="子">
+          <span class="pinyin">zǐ</span>
+          <span class="hanzi">子</span>
+        </span>
+        <span class="word-container" data-char="由">
+          <span class="pinyin">yóu</span>
+          <span class="hanzi">由</span>
+        </span>
+        <span class="punctuation">。</span>
+      </div>
+
+      <div class="poem-section">
+        <div class="stanza-label">上阕</div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="明">
+            <span class="pinyin">míng</span>
+            <span class="hanzi">明</span>
+          </span>
+          <span class="word-container" data-char="月">
+            <span class="pinyin">yuè</span>
+            <span class="hanzi">月</span>
+          </span>
+          <span class="word-container" data-char="几" data-duoyin="jǐ(几个,几时) | jī(几乎,茶几)">
+            <span class="pinyin">jǐ</span>
+            <span class="hanzi duoyinzi">几</span>
+          </span>
+          <span class="word-container" data-char="时">
+            <span class="pinyin">shí</span>
+            <span class="hanzi">时</span>
+          </span>
+          <span class="word-container" data-char="有" data-duoyin="yǒu(没有,有的) | yòu(十有八九)">
+            <span class="pinyin">yǒu</span>
+            <span class="hanzi duoyinzi">有</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="把" data-duoyin="bǎ(把握,把手) | bà(刀把儿)">
+            <span class="pinyin">bǎ</span>
+            <span class="hanzi duoyinzi">把</span>
+          </span>
+          <span class="word-container" data-char="酒">
+            <span class="pinyin">jiǔ</span>
+            <span class="hanzi">酒</span>
+          </span>
+          <span class="word-container" data-char="问">
+            <span class="pinyin">wèn</span>
+            <span class="hanzi">问</span>
+          </span>
+          <span class="word-container" data-char="青">
+            <span class="pinyin">qīng</span>
+            <span class="hanzi">青</span>
+          </span>
+          <span class="word-container" data-char="天">
+            <span class="pinyin">tiān</span>
+            <span class="hanzi">天</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="不" data-duoyin="bù(不好,不行) | fǒu(是否,可否)">
+            <span class="pinyin">bù</span>
+            <span class="hanzi duoyinzi">不</span>
+          </span>
+          <span class="word-container" data-char="知" data-duoyin="zhī(知道,知识) | zhì(知同智)">
+            <span class="pinyin">zhī</span>
+            <span class="hanzi duoyinzi">知</span>
+          </span>
+          <span class="word-container" data-char="天">
+            <span class="pinyin">tiān</span>
+            <span class="hanzi">天</span>
+          </span>
+          <span class="word-container" data-char="上" data-duoyin="shàng(上面,上学) | shǎng(上声)">
+            <span class="pinyin">shàng</span>
+            <span class="hanzi duoyinzi">上</span>
+          </span>
+          <span class="word-container" data-char="宫">
+            <span class="pinyin">gōng</span>
+            <span class="hanzi">宫</span>
+          </span>
+          <span class="word-container" data-char="阙">
+            <span class="pinyin">què</span>
+            <span class="hanzi">阙</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="今">
+            <span class="pinyin">jīn</span>
+            <span class="hanzi">今</span>
+          </span>
+          <span class="word-container" data-char="夕">
+            <span class="pinyin">xī</span>
+            <span class="hanzi">夕</span>
+          </span>
+          <span class="word-container" data-char="是">
+            <span class="pinyin">shì</span>
+            <span class="hanzi">是</span>
+          </span>
+          <span class="word-container" data-char="何">
+            <span class="pinyin">hé</span>
+            <span class="hanzi">何</span>
+          </span>
+          <span class="word-container" data-char="年">
+            <span class="pinyin">nián</span>
+            <span class="hanzi">年</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="我">
+            <span class="pinyin">wǒ</span>
+            <span class="hanzi">我</span>
+          </span>
+          <span class="word-container" data-char="欲">
+            <span class="pinyin">yù</span>
+            <span class="hanzi">欲</span>
+          </span>
+          <span class="word-container" data-char="乘">
+            <span class="pinyin">chéng</span>
+            <span class="hanzi">乘</span>
+          </span>
+          <span class="word-container" data-char="风" data-duoyin="fēng(风光,风景) | fěng(春风)">
+            <span class="pinyin">fēng</span>
+            <span class="hanzi duoyinzi">风</span>
+          </span>
+          <span class="word-container" data-char="归">
+            <span class="pinyin">guī</span>
+            <span class="hanzi">归</span>
+          </span>
+          <span class="word-container" data-char="去">
+            <span class="pinyin">qù</span>
+            <span class="hanzi">去</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="又">
+            <span class="pinyin">yòu</span>
+            <span class="hanzi">又</span>
+          </span>
+          <span class="word-container" data-char="恐">
+            <span class="pinyin">kǒng</span>
+            <span class="hanzi">恐</span>
+          </span>
+          <span class="word-container" data-char="琼">
+            <span class="pinyin">qióng</span>
+            <span class="hanzi">琼</span>
+          </span>
+          <span class="word-container" data-char="楼">
+            <span class="pinyin">lóu</span>
+            <span class="hanzi">楼</span>
+          </span>
+          <span class="word-container" data-char="玉">
+            <span class="pinyin">yù</span>
+            <span class="hanzi">玉</span>
+          </span>
+          <span class="word-container" data-char="宇">
+            <span class="pinyin">yǔ</span>
+            <span class="hanzi">宇</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="高">
+            <span class="pinyin">gāo</span>
+            <span class="hanzi">高</span>
+          </span>
+          <span class="word-container" data-char="处" data-duoyin="chù(好处,到处) | chǔ(处理,相处)">
+            <span class="pinyin">chù</span>
+            <span class="hanzi duoyinzi">处</span>
+          </span>
+          <span class="word-container" data-char="不" data-duoyin="bù(不好,不行) | fǒu(是否,可否)">
+            <span class="pinyin">bù</span>
+            <span class="hanzi duoyinzi">不</span>
+          </span>
+          <span class="word-container" data-char="胜">
+            <span class="pinyin">shèng</span>
+            <span class="hanzi">胜</span>
+          </span>
+          <span class="word-container" data-char="寒">
+            <span class="pinyin">hán</span>
+            <span class="hanzi">寒</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="起">
+            <span class="pinyin">qǐ</span>
+            <span class="hanzi">起</span>
+          </span>
+          <span class="word-container" data-char="舞">
+            <span class="pinyin">wǔ</span>
+            <span class="hanzi">舞</span>
+          </span>
+          <span class="word-container" data-char="弄">
+            <span class="pinyin">nòng</span>
+            <span class="hanzi">弄</span>
+          </span>
+          <span class="word-container" data-char="清">
+            <span class="pinyin">qīng</span>
+            <span class="hanzi">清</span>
+          </span>
+          <span class="word-container" data-char="影">
+            <span class="pinyin">yǐng</span>
+            <span class="hanzi">影</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="何">
+            <span class="pinyin">hé</span>
+            <span class="hanzi">何</span>
+          </span>
+          <span class="word-container" data-char="似" data-duoyin="sì(相似,似乎) | shì(似的)">
+            <span class="pinyin">sì</span>
+            <span class="hanzi duoyinzi">似</span>
+          </span>
+          <span class="word-container" data-char="在">
+            <span class="pinyin">zài</span>
+            <span class="hanzi">在</span>
+          </span>
+          <span class="word-container" data-char="人">
+            <span class="pinyin">rén</span>
+            <span class="hanzi">人</span>
+          </span>
+          <span class="word-container" data-char="间" data-duoyin="jiān(时间,中间) | jiàn(间隔,间谍)">
+            <span class="pinyin">jiān</span>
+            <span class="hanzi duoyinzi">间</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+
+        <div class="poem-section-divider" style="text-align:center;margin:30px 0;color:#d4af37;font-size:14px;letter-spacing:8px;">——</div>
+
+        <div class="stanza-label">下阕</div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="转" data-duoyin="zhuǎn(转变,旋转) | zhuàn(转动,转圈)">
+            <span class="pinyin">zhuǎn</span>
+            <span class="hanzi duoyinzi">转</span>
+          </span>
+          <span class="word-container" data-char="朱">
+            <span class="pinyin">zhū</span>
+            <span class="hanzi">朱</span>
+          </span>
+          <span class="word-container" data-char="阁">
+            <span class="pinyin">gé</span>
+            <span class="hanzi">阁</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="低">
+            <span class="pinyin">dī</span>
+            <span class="hanzi">低</span>
+          </span>
+          <span class="word-container" data-char="绮">
+            <span class="pinyin">qǐ</span>
+            <span class="hanzi">绮</span>
+          </span>
+          <span class="word-container" data-char="户">
+            <span class="pinyin">hù</span>
+            <span class="hanzi">户</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="照">
+            <span class="pinyin">zhào</span>
+            <span class="hanzi">照</span>
+          </span>
+          <span class="word-container" data-char="无">
+            <span class="pinyin">wú</span>
+            <span class="hanzi">无</span>
+          </span>
+          <span class="word-container" data-char="眠">
+            <span class="pinyin">mián</span>
+            <span class="hanzi">眠</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="不" data-duoyin="bù(不好,不行) | fǒu(是否,可否)">
+            <span class="pinyin">bù</span>
+            <span class="hanzi duoyinzi">不</span>
+          </span>
+          <span class="word-container" data-char="应" data-duoyin="yīng(应该,应当) | yìng(答应,对应)">
+            <span class="pinyin">yīng</span>
+            <span class="hanzi duoyinzi">应</span>
+          </span>
+          <span class="word-container" data-char="有" data-duoyin="yǒu(没有,有的) | yòu(十有八九)">
+            <span class="pinyin">yǒu</span>
+            <span class="hanzi duoyinzi">有</span>
+          </span>
+          <span class="word-container" data-char="恨">
+            <span class="pinyin">hèn</span>
+            <span class="hanzi">恨</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="何">
+            <span class="pinyin">hé</span>
+            <span class="hanzi">何</span>
+          </span>
+          <span class="word-container" data-char="事">
+            <span class="pinyin">shì</span>
+            <span class="hanzi">事</span>
+          </span>
+          <span class="word-container" data-char="长" data-duoyin="cháng(长短,长度) | zhǎng(长大,生长)">
+            <span class="pinyin">cháng</span>
+            <span class="hanzi duoyinzi">长</span>
+          </span>
+          <span class="word-container" data-char="向">
+            <span class="pinyin">xiàng</span>
+            <span class="hanzi">向</span>
+          </span>
+          <span class="word-container" data-char="别">
+            <span class="pinyin">bié</span>
+            <span class="hanzi">别</span>
+          </span>
+          <span class="word-container" data-char="时">
+            <span class="pinyin">shí</span>
+            <span class="hanzi">时</span>
+          </span>
+          <span class="word-container" data-char="圆">
+            <span class="pinyin">yuán</span>
+            <span class="hanzi">圆</span>
+          </span>
+          <span class="punctuation">？</span>
+        </div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="人">
+            <span class="pinyin">rén</span>
+            <span class="hanzi">人</span>
+          </span>
+          <span class="word-container" data-char="有" data-duoyin="yǒu(没有,有的) | yòu(十有八九)">
+            <span class="pinyin">yǒu</span>
+            <span class="hanzi duoyinzi">有</span>
+          </span>
+          <span class="word-container" data-char="悲">
+            <span class="pinyin">bēi</span>
+            <span class="hanzi">悲</span>
+          </span>
+          <span class="word-container" data-char="欢">
+            <span class="pinyin">huān</span>
+            <span class="hanzi">欢</span>
+          </span>
+          <span class="word-container" data-char="离">
+            <span class="pinyin">lí</span>
+            <span class="hanzi">离</span>
+          </span>
+          <span class="word-container" data-char="合" data-duoyin="hé(合作,结合) | gě(一合)">
+            <span class="pinyin">hé</span>
+            <span class="hanzi duoyinzi">合</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="月">
+            <span class="pinyin">yuè</span>
+            <span class="hanzi">月</span>
+          </span>
+          <span class="word-container" data-char="有" data-duoyin="yǒu(没有,有的) | yòu(十有八九)">
+            <span class="pinyin">yǒu</span>
+            <span class="hanzi duoyinzi">有</span>
+          </span>
+          <span class="word-container" data-char="阴">
+            <span class="pinyin">yīn</span>
+            <span class="hanzi">阴</span>
+          </span>
+          <span class="word-container" data-char="晴">
+            <span class="pinyin">qíng</span>
+            <span class="hanzi">晴</span>
+          </span>
+          <span class="word-container" data-char="圆">
+            <span class="pinyin">yuán</span>
+            <span class="hanzi">圆</span>
+          </span>
+          <span class="word-container" data-char="缺">
+            <span class="pinyin">quē</span>
+            <span class="hanzi">缺</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="此">
+            <span class="pinyin">cǐ</span>
+            <span class="hanzi">此</span>
+          </span>
+          <span class="word-container" data-char="事">
+            <span class="pinyin">shì</span>
+            <span class="hanzi">事</span>
+          </span>
+          <span class="word-container" data-char="古">
+            <span class="pinyin">gǔ</span>
+            <span class="hanzi">古</span>
+          </span>
+          <span class="word-container" data-char="难" data-duoyin="nán(困难,难题) | nàn(灾难,患难)">
+            <span class="pinyin">nán</span>
+            <span class="hanzi duoyinzi">难</span>
+          </span>
+          <span class="word-container" data-char="全">
+            <span class="pinyin">quán</span>
+            <span class="hanzi">全</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+
+        <div class="poem-line">
+          <span class="word-container" data-char="但">
+            <span class="pinyin">dàn</span>
+            <span class="hanzi">但</span>
+          </span>
+          <span class="word-container" data-char="愿">
+            <span class="pinyin">yuàn</span>
+            <span class="hanzi">愿</span>
+          </span>
+          <span class="word-container" data-char="人">
+            <span class="pinyin">rén</span>
+            <span class="hanzi">人</span>
+          </span>
+          <span class="word-container" data-char="长" data-duoyin="cháng(长短,长度) | zhǎng(长大,生长)">
+            <span class="pinyin">cháng</span>
+            <span class="hanzi duoyinzi">长</span>
+          </span>
+          <span class="word-container" data-char="久">
+            <span class="pinyin">jiǔ</span>
+            <span class="hanzi">久</span>
+          </span>
+          <span class="punctuation">，</span>
+          <span class="word-container" data-char="千">
+            <span class="pinyin">qiān</span>
+            <span class="hanzi">千</span>
+          </span>
+          <span class="word-container" data-char="里">
+            <span class="pinyin">lǐ</span>
+            <span class="hanzi">里</span>
+          </span>
+          <span class="word-container" data-char="共">
+            <span class="pinyin">gòng</span>
+            <span class="hanzi">共</span>
+          </span>
+          <span class="word-container" data-char="婵">
+            <span class="pinyin">chán</span>
+            <span class="hanzi">婵</span>
+          </span>
+          <span class="word-container" data-char="娟">
+            <span class="pinyin">juān</span>
+            <span class="hanzi">娟</span>
+          </span>
+          <span class="punctuation">。</span>
+        </div>
+      </div>
+
+      <div class="annotations-section">
+        <h3 class="annotations-title">注释</h3>
+        <div class="annotation-item"><span class="annotation-term">水调歌头</span>词牌名。本文选自《东坡乐府笺》(商务印书馆1958年版）</div>
+        <div class="annotation-item"><span class="annotation-term">丙辰</span>熙宁九年（1076）</div>
+        <div class="annotation-item"><span class="annotation-term">达旦</span>早晨；白天</div>
+        <div class="annotation-item"><span class="annotation-term">子由</span>苏轼的弟弟苏辙的字。</div>
+        <div class="annotation-item"><span class="annotation-term">把酒</span>端起酒杯。</div>
+        <div class="annotation-item"><span class="annotation-term">天上宫阙</span>指月中宫殿，阙，古代宫殿前左右竖立的楼观。</div>
+        <div class="annotation-item"><span class="annotation-term">归去</span>回到天上去。</div>
+        <div class="annotation-item"><span class="annotation-term">琼楼玉宇</span>美玉砌成的楼宇，指想象中的仙宫。</div>
+        <div class="annotation-item"><span class="annotation-term">不胜</span>经受不住。</div>
+        <div class="annotation-item"><span class="annotation-term">弄清影</span>弄：赏玩。意思是月光下的身影也跟着做出各种舞姿。</div>
+        <div class="annotation-item"><span class="annotation-term">何似</span>哪里比得上。</div>
+        <div class="annotation-item"><span class="annotation-term">转朱阁，低绮户，照无眠</span>朱阁：朱红的华丽楼阁。绮户：雕饰华丽的门窗。月儿转过朱红色的楼阁，低低地挂在雕花的窗户上，照着没有睡意的人（指诗人自己）。</div>
+        <div class="annotation-item"><span class="annotation-term">但愿</span>但：只。</div>
+        <div class="annotation-item"><span class="annotation-term">千里共婵娟</span>共：一起欣赏。婵娟指月亮。虽然相隔千里，也能共享这美好的月光。</div>
+      </div>
+
+      <div class="yiwen-section">
+        <h3 class="yiwen-title" onclick="toggleYiwen()"><span id="yiwenArrow">▶</span> 译文</h3>
+        <div class="yiwen-content" id="yiwenContent" style="display:none">
+          <div class="yiwen-toolbar">
+            <button class="btn-small" onclick="selectAllYiwen(event)">全选</button>
+          </div>
+          <div style="width:100%">丙辰年的中秋节，高兴地喝酒（直）到（第二天）早晨，（喝到）大醉，写了这首（词），同时怀念（弟弟）子由。</div>
+          <div style="width:100%;margin-top:10px">明月从何时才有？端起酒杯来询问青天。不知道天上宫殿，今天晚上是哪年。我想要乘御清风回到天上，又恐怕返回月宫的美玉砌成的楼宇受不住高耸九天的寒冷。起舞翩翩玩赏着月下清影，归返月宫怎比得上在人间。</div>
+          <div style="width:100%;margin-top:10px">月儿转过朱红色的楼阁，低低地挂在雕花的窗户上，照着没有睡意的人（指诗人自己）。明月不该对人们有什么怨恨吧，为何偏在人们离别时才圆呢？人有悲欢离合的变迁，月有阴晴圆缺的转换，这种事自古来难以周全。但愿亲人能平安健康，虽然相隔千里，也能共享这美好的月光。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright-footer">Copyright © 2024 大黄设计制作</div>
+    <script>
+      let selectedChars = []
+      let speechSynthesis = window.speechSynthesis
+      let currentUtterance = null
+      let yiwenExpanded = false
+
+      document.addEventListener('DOMContentLoaded', function () {
+        initWordContainers()
+      })
+
+      function initWordContainers() {
+        document.querySelectorAll('.word-container').forEach(function (container) {
+          container.addEventListener('click', function (e) {
+            e.preventDefault()
+            e.stopPropagation()
+            toggleSelection(this)
+          })
+          container.addEventListener('touchend', function (e) {
+            e.preventDefault()
+            e.stopPropagation()
+            toggleSelection(this)
+          })
+        })
+        initPointRead()
+      }
+
+      function toggleSelection(container) {
+        const char = container.getAttribute('data-char')
+        const duoyinData = container.getAttribute('data-duoyin')
+        const duoyinInfoEl = document.getElementById('duoyinziInfo')
+
+        if (container.classList.contains('selected')) {
+          container.classList.remove('selected')
+          selectedChars = selectedChars.filter((c) => c !== char)
+          if (duoyinData && duoyinInfoEl.innerHTML.indexOf('[' + char + ']') !== -1) {
+            duoyinInfoEl.style.display = 'none'
+          }
+        } else {
+          container.classList.add('selected')
+          selectedChars.push(char)
+          if (duoyinData) {
+            duoyinInfoEl.innerHTML = '多音字解析 [' + char + ']：' + duoyinData
+            duoyinInfoEl.style.display = 'block'
+          } else {
+            duoyinInfoEl.style.display = 'none'
+          }
+        }
+        updateSelectionInfo()
+      }
+
+      function updateSelectionInfo() {
+        const info = document.getElementById('selectionInfo')
+        if (selectedChars.length === 0) {
+          info.innerHTML = '点击文字可选中，再次点击取消选中，可多选不连续文字<span class="selection-count" id="selectionCount" style="display:none">0</span>'
+        } else {
+          info.innerHTML = '已选: "' + selectedChars.join('') + '" <span class="selection-count">' + selectedChars.length + '字</span>'
+        }
+      }
+
+      function clearSelection() {
+        selectedChars = []
+        document.querySelectorAll('.word-container.selected').forEach(function (el) {
+          el.classList.remove('selected')
+        })
+        document.getElementById('duoyinziInfo').style.display = 'none'
+        updateSelectionInfo()
+      }
+
+      function readText() {
+        stopReading()
+        let text = ''
+        if (selectedChars.length > 0) {
+          text = selectedChars.join('')
+        } else {
+          text = '明月几时有，把酒问青天。不知天上宫阙，今夕是何年。我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，何似在人间。转朱阁，低绮户，照无眠。不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。'
+        }
+        if (text) {
+          currentUtterance = new SpeechSynthesisUtterance(text)
+          currentUtterance.lang = 'zh-CN'
+          currentUtterance.rate = 0.8
+          currentUtterance.pitch = 1
+          currentUtterance.volume = 1
+          var voices = speechSynthesis.getVoices()
+          for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang.indexOf('zh') !== -1 || voices[i].lang.indexOf('cmn') !== -1) {
+              currentUtterance.voice = voices[i]
+              break
+            }
+          }
+          currentUtterance.onstart = function () {
+            document.getElementById('readBtn').classList.add('reading')
+            document.getElementById('readBtn').textContent = '朗读中...'
+          }
+          currentUtterance.onend = currentUtterance.onerror = function () {
+            document.getElementById('readBtn').classList.remove('reading')
+            document.getElementById('readBtn').textContent = '朗读'
+          }
+          speechSynthesis.speak(currentUtterance)
+        }
+      }
+
+      function stopReading() {
+        speechSynthesis.cancel()
+        document.getElementById('readBtn').classList.remove('reading')
+        document.getElementById('readBtn').textContent = '朗读'
+      }
+
+      var allWordContainers = []
+      var isPointReading = false
+
+      function initPointRead() {
+        allWordContainers = []
+        document.querySelectorAll('#titleArea .word-container, #authorArea .word-container, #prefaceArea .word-container, .poem-section .word-container').forEach(function (container) {
+          allWordContainers.push(container)
+        })
+      }
+
+      function pointRead() {
+        if (allWordContainers.length === 0) {
+          initPointRead()
+        }
+        var currentSelected = document.querySelector('#titleArea .word-container.selected, #authorArea .word-container.selected, #prefaceArea .word-container.selected, .poem-section .word-container.selected')
+        if (!currentSelected) {
+          if (allWordContainers.length > 0) {
+            allWordContainers[0].classList.add('selected')
+            selectedChars = [allWordContainers[0].getAttribute('data-char')]
+            updateSelectionInfo()
+            currentSelected = allWordContainers[0]
+            const duoyinData = currentSelected.getAttribute('data-duoyin');
+            const duoyinInfoEl = document.getElementById('duoyinziInfo');
+            if(duoyinData) {
+               duoyinInfoEl.innerHTML = '多音字解析 [' + selectedChars[0] + ']：' + duoyinData;
+               duoyinInfoEl.style.display = 'block';
+            } else {
+               duoyinInfoEl.style.display = 'none';
+            }
+          } else {
+            return
+          }
+        }
+        var currentIndex = allWordContainers.indexOf(currentSelected)
+        speechSynthesis.cancel()
+        var char = currentSelected.getAttribute('data-char')
+        var utterance = new SpeechSynthesisUtterance(char)
+        utterance.lang = 'zh-CN'
+        utterance.rate = 0.6
+        utterance.onend = function () {
+          currentSelected.classList.remove('selected')
+          var nextIndex = (currentIndex + 1) % allWordContainers.length
+          var nextContainer = allWordContainers[nextIndex]
+          nextContainer.classList.add('selected')
+          var nextChar = nextContainer.getAttribute('data-char')
+          selectedChars = [nextChar]
+          updateSelectionInfo()
+          const nextDuoyinData = nextContainer.getAttribute('data-duoyin')
+          const duoyinInfoEl = document.getElementById('duoyinziInfo')
+          if (nextDuoyinData) {
+            duoyinInfoEl.innerHTML = '多音字解析 [' + nextChar + ']：' + nextDuoyinData
+            duoyinInfoEl.style.display = 'block'
+          } else {
+            duoyinInfoEl.style.display = 'none'
+          }
+        }
+        speechSynthesis.speak(utterance)
+      }
+
+      function toggleYiwen() {
+        var content = document.getElementById('yiwenContent')
+        var arrow = document.getElementById('yiwenArrow')
+        yiwenExpanded = !yiwenExpanded
+        if (yiwenExpanded) {
+          content.style.display = 'flex'
+          arrow.textContent = '▼'
+        } else {
+          content.style.display = 'none'
+          arrow.textContent = '▶'
+        }
+      }
+
+      function selectAllYiwen(e) {
+        if (e) e.stopPropagation()
+        clearSelection()
+        var content = document.getElementById('yiwenContent')
+        var arrow = document.getElementById('yiwenArrow')
+        if (!yiwenExpanded) {
+          content.style.display = 'flex'
+          arrow.textContent = '▼'
+          yiwenExpanded = true
+        }
+        content.querySelectorAll('.word-container').forEach(function (container) {
+          container.classList.add('selected')
+          var char = container.getAttribute('data-char')
+          if (selectedChars.indexOf(char) === -1) {
+            selectedChars.push(char)
+          }
+        })
+        updateSelectionInfo()
+      }
+    </script>
+  </body>
+</html>
